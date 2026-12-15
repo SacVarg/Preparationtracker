@@ -5,7 +5,7 @@ import {
   sendPasswordResetEmail, createUserWithEmailAndPassword, sendEmailVerification
 } from 'firebase/auth';
 import {
-  collection, deleteDoc, doc, getDoc, getDocs, serverTimestamp, setDoc, updateDoc, writeBatch
+  collection, deleteDoc, doc, getDoc, getDocs, limit, orderBy, query, serverTimestamp, setDoc, updateDoc, where, writeBatch
 } from 'firebase/firestore';
 import { auth, db, googleProvider, configured } from './lib/firebase';
 import defaultCurriculum from '../seed/curriculum.json';
@@ -58,7 +58,7 @@ export default function App() {
       getDocs(collection(db, 'tracks')),
       getDoc(doc(db, 'settings', 'app')),
       getDoc(doc(db, 'plans', uid)),
-      getDocs(collection(db, 'users', uid, 'activity'))
+      getDocs(query(collection(db, 'users', uid, 'activity'), orderBy('createdAt', 'desc'), limit(20)))
     ]);
     const loadedTracks = trackSnapshot.docs
       .map(item => ({ id: item.id, ...item.data() } as CurriculumTrack))
@@ -463,7 +463,7 @@ function Cohort({ uid, visibility, tracks }: { uid: string; visibility: 'FULL' |
     let live = true;
     (async () => {
       try {
-        const snapshot = await getDocs(collection(db, 'userStats'));
+        const snapshot = await getDocs(query(collection(db, 'userStats'), where('active', '==', true)));
         const profileDocs = visibility === 'FULL'
           ? await getDocs(collection(db, 'publicProfiles'))
           : null;
@@ -565,6 +565,8 @@ function Admin({ uid, tracks, setTracks, settings, setSettings }: {
   const toggleUser = async (person: typeof users[number]) => {
     try {
       await setDoc(doc(db, 'users', person.uid), { active: !person.active }, { merge: true });
+      const statsSnapshot = await getDoc(doc(db, 'userStats', person.uid));
+      if (statsSnapshot.exists()) await updateDoc(doc(db, 'userStats', person.uid), { active: !person.active });
       await refreshUsers();
       setMessage(person.active ? 'Learner deactivated.' : 'Learner reactivated.');
     } catch (error) { setMessage(messageForError(error)); }
