@@ -5,7 +5,7 @@ import {
   sendPasswordResetEmail, createUserWithEmailAndPassword, sendEmailVerification
 } from 'firebase/auth';
 import {
-  collection, deleteDoc, doc, getDoc, getDocs, serverTimestamp, setDoc, writeBatch
+  collection, deleteDoc, doc, getDoc, getDocs, serverTimestamp, setDoc, updateDoc, writeBatch
 } from 'firebase/firestore';
 import { auth, db, googleProvider, configured } from './lib/firebase';
 import defaultCurriculum from '../seed/curriculum.json';
@@ -17,7 +17,7 @@ import type { User } from 'firebase/auth';
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import {
   BookOpen, CalendarDays, ChartNoAxesCombined, Users, ShieldCheck, LogOut,
-  Search, Flame, Clock3, CheckCircle2, Circle, CircleDot, Moon, Sun
+  Search, Flame, Clock3, CheckCircle2, Circle, CircleDot, Moon, Sun, UserRound
 } from 'lucide-react';
 
 type Profile = { name: string; email: string; role: 'ADMIN' | 'USER'; active: boolean; targetRole?: string };
@@ -171,6 +171,21 @@ export default function App() {
     }
   }, [user, progressByTrack, activity, tracks]);
 
+  const saveProfile = async (name: string, targetRole: string) => {
+    if (!user) return;
+    const safeName = name.trim().slice(0, 100);
+    const safeTarget = targetRole.trim().slice(0, 50);
+    if (!safeName) { setError('Display name cannot be empty.'); return; }
+    try {
+      await updateDoc(doc(db, 'users', user.uid), { name: safeName, targetRole: safeTarget });
+      await setDoc(doc(db, 'publicProfiles', user.uid), {
+        displayName: safeName, initials: safeName.split(' ').map(part => part[0]).join('').slice(0, 2).toUpperCase()
+      }, { merge: true });
+      setProfile(current => current ? { ...current, name: safeName, targetRole: safeTarget } : current);
+      setError('');
+    } catch (error) { setError(messageForError(error)); }
+  };
+
   const savePlan = async (trackId: string, plannedStartDate: string, plannedEndDate: string) => {
     if (!user) return;
     if (plannedStartDate && plannedEndDate && plannedEndDate < plannedStartDate) {
@@ -194,7 +209,7 @@ export default function App() {
   const mergedProgress = allProgress(progressByTrack);
   const nav = [
     ['/', 'Dashboard', ChartNoAxesCombined], ['/curriculum', 'Curriculum', BookOpen],
-    ['/timeline', 'Timeline', CalendarDays], ['/cohort', 'Cohort', Users]
+    ['/timeline', 'Timeline', CalendarDays], ['/cohort', 'Cohort', Users], ['/profile', 'Profile', UserRound]
   ] as const;
   return <main className={dark ? 'dark min-h-screen bg-slate-950 text-slate-100' : 'min-h-screen bg-slate-50 text-slate-900'}>
     <header className="bg-slate-900 text-white p-4 sm:p-5"><div className="max-w-6xl mx-auto flex items-center justify-between gap-4">
@@ -216,6 +231,7 @@ export default function App() {
         <Route path="/curriculum" element={<Curriculum tracks={tracks.filter(track => !track.isArchived)} progressByTrack={progressByTrack} saveTopic={saveTopic}/>}/>
         <Route path="/timeline" element={<Timeline tracks={tracks.filter(track => !track.isArchived)} progressByTrack={progressByTrack} plans={plans} defaults={settings.defaultPlans ?? {}} activity={activity} savePlan={savePlan}/>}/>
         <Route path="/cohort" element={<Cohort uid={user.uid} visibility={settings.visibility ?? 'FULL'} tracks={tracks.filter(track => !track.isArchived)}/>}/>
+        <Route path="/profile" element={<ProfilePage profile={profile} onSave={saveProfile}/>}/>
         <Route path="/admin" element={profile.role === 'ADMIN' ? <Admin uid={user.uid} tracks={tracks} setTracks={setTracks} settings={settings} setSettings={setSettings}/> : <p>Admin access required.</p>}/>
       </Routes>
     </div>
@@ -229,6 +245,18 @@ function activityTime(item: Activity): number {
 function activityDate(item: Activity): string {
   const time = activityTime(item);
   return time ? new Date(time).toISOString().slice(0, 10) : '';
+}
+
+function ProfilePage({ profile, onSave }: { profile: Profile; onSave: (name: string, targetRole: string) => Promise<void> }) {
+  const [name, setName] = useState(profile.name);
+  const [targetRole, setTargetRole] = useState(profile.targetRole ?? 'BACKEND');
+  useEffect(() => { setName(profile.name); setTargetRole(profile.targetRole ?? 'BACKEND'); }, [profile.name, profile.targetRole]);
+  return <><h1 className="text-3xl font-bold mb-5">Profile</h1><section className="panel max-w-xl">
+    <label className="block text-sm">Display name<input className="block w-full border rounded-lg p-2 mt-1 bg-transparent" value={name} maxLength={100} onChange={event => setName(event.target.value)}/></label>
+    <label className="block text-sm mt-4">Email address<input className="block w-full border rounded-lg p-2 mt-1 bg-slate-100 dark:bg-slate-800" value={profile.email} disabled/></label>
+    <label className="block text-sm mt-4">Target role<input className="block w-full border rounded-lg p-2 mt-1 bg-transparent" value={targetRole} maxLength={50} onChange={event => setTargetRole(event.target.value)} placeholder="Backend Engineer"/></label>
+    <button className="bg-blue-600 text-white rounded-lg px-4 py-2 mt-4" onClick={() => void onSave(name, targetRole)}>Save profile</button>
+  </section></>;
 }
 
 function AuthScreen(props: {
