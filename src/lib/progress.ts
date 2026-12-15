@@ -144,6 +144,7 @@ export function buildUserStats(
     topicsPending: counts.pending,
     hoursTotal: Math.round(hoursTotal * 10) / 10,
     streak: calculateStreak(activityDates, today),
-    lastActiveDate: [...activityDates].sort().at(-1) ?? null
+    lastActiveDate: [...activityDates].sort().at(-1) ?? null,
+    active: true
   };
 }
