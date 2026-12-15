@@ -5,15 +5,60 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+  # Catch commits created by API integrations or GITHUB_TOKEN, which may not
+  # emit a push event that starts another workflow.
+  schedule:
+    - cron: '*/5 * * * *'
+
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
+
 concurrency:
   group: pages
   cancel-in-progress: true
+
 jobs:
+  detect_changes:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.check.outputs.changed }}
+    steps:
+      - id: check
+        uses: actions/github-script@v7
+        with:
+          script: |
+            // Pushes, pull requests, and manual runs should always validate.
+            if (context.eventName !== 'schedule') {
+              core.setOutput('changed', 'true');
+              return;
+            }
+
+            // A scheduled run is only needed when this main-branch commit has
+            // not already completed successfully in this workflow.
+            const runs = await github.rest.actions.listWorkflowRuns({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              workflow_id: 'deploy.yml',
+              branch: 'main',
+              status: 'success',
+              per_page: 100
+            });
+
+            const alreadyBuilt = runs.data.workflow_runs.some(
+              run => run.head_sha === context.sha && run.conclusion === 'success'
+            );
+
+            core.setOutput('changed', alreadyBuilt ? 'false' : 'true');
+            core.info(alreadyBuilt
+              ? `Commit ${context.sha} already has a successful workflow run; skipping.`
+              : `Commit ${context.sha} has not completed successfully; running build and deployment.`);
+
   quality:
+    needs: detect_changes
+    if: needs.detect_changes.outputs.changed == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -41,13 +86,14 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist
+
   deploy:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.detect_changes.outputs.changed == 'true'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
-    needs: quality
+    needs: [detect_changes, quality]
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
