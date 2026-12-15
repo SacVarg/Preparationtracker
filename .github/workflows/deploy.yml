@@ -30,14 +30,10 @@ jobs:
         uses: actions/github-script@v7
         with:
           script: |
-            // Pushes, pull requests, and manual runs should always validate.
             if (context.eventName !== 'schedule') {
               core.setOutput('changed', 'true');
               return;
             }
-
-            // A scheduled run is only needed when this main-branch commit has
-            // not already completed successfully in this workflow.
             const runs = await github.rest.actions.listWorkflowRuns({
               owner: context.repo.owner,
               repo: context.repo.repo,
@@ -46,11 +42,9 @@ jobs:
               status: 'completed',
               per_page: 100
             });
-
             const alreadyBuilt = runs.data.workflow_runs.some(
               run => run.head_sha === context.sha && run.conclusion === 'success'
             );
-
             core.setOutput('changed', alreadyBuilt ? 'false' : 'true');
             core.info(alreadyBuilt
               ? `Commit ${context.sha} already has a successful workflow run; skipping.`
@@ -70,6 +64,7 @@ jobs:
           distribution: temurin
           java-version: 21
       - run: npm install
+      - run: npm install --global firebase-tools
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
