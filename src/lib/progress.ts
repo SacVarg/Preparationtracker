@@ -58,7 +58,7 @@ export function topicStatusCounts(topics: Topic[], progress: Record<string, Prog
 }
 
 export function getUpNext(tracks: Track[], progress: Record<string, ProgressEntry>, limit = 3): Array<{ trackId: string; trackTitle: string; moduleTitle: string; topic: Topic }> {
-  const next: Array<{ trackId: string; trackTitle: string; moduleTitle: string; topic: Topic }> = [];
+  const next: Array<{ trackId: string; trackTitle: string; moduleTitle: string; topic: Topic }> = [];\n  if (limit <= 0) return next;
   for (const track of ordered(tracks)) {
     for (const module of ordered(track.modules)) {
       for (const topic of ordered(module.topics)) {
