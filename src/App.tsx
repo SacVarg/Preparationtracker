@@ -457,6 +457,10 @@ function Cohort({ uid, visibility, tracks }: { uid: string; visibility: 'FULL' |
     <section className="panel overflow-x-auto"><table className="w-full text-sm"><thead><tr className="text-left border-b"><th className="py-3">Learner</th><th>Overall</th><th>Completed</th><th>Hours</th><th>Streak</th><th>Last active</th></tr></thead>
       <tbody>{rows.map(row => <tr key={row.uid} className="border-b last:border-0"><td className="py-3 font-medium">{row.name}</td><td>{Number(row.stats.overallPercent ?? 0)}%</td><td>{Number(row.stats.topicsCompleted ?? 0)}</td><td>{Number(row.stats.hoursTotal ?? 0).toFixed(1)}</td><td>{Number(row.stats.streak ?? 0)}</td><td>{String(row.stats.lastActiveDate ?? '—')}</td></tr>)}</tbody>
     </table>{!rows.length && <p className="muted py-5">Cohort summaries will appear as learners record progress.</p>}</section>
+    {rows.length > 0 && <div className="grid lg:grid-cols-2 gap-4 mt-4">
+      <section className="panel"><h2 className="font-bold mb-3">Progress comparison</h2><div className="h-64"><ResponsiveContainer width="100%" height="100%"><BarChart data={rows.map(row => ({ name: row.name, completion: Number(row.stats.overallPercent ?? 0) }))}><CartesianGrid strokeDasharray="3 3"/><XAxis dataKey="name" hide/><YAxis domain={[0, 100]}/><Tooltip/><Bar dataKey="completion" name="Completion %" fill="#2563eb"/></BarChart></ResponsiveContainer></div></section>
+      <section className="panel"><h2 className="font-bold mb-3">Cohort average by track</h2><div className="h-64"><ResponsiveContainer width="100%" height="100%"><BarChart data={tracks.map(track => ({ name: track.title, average: Math.round(rows.reduce((sum, row) => sum + Number((row.stats.trackPercents as Record<string, number> | undefined)?.[track.id] ?? 0), 0) / rows.length) }))}><CartesianGrid strokeDasharray="3 3"/><XAxis dataKey="name" hide/><YAxis domain={[0, 100]}/><Tooltip/><Bar dataKey="average" name="Average %" fill="#0d9488"/></BarChart></ResponsiveContainer></div></section>
+    </div>}
   </>;
 }
 
