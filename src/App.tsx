@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { NavLink, Route, Routes } from 'react-router-dom';
 import {
   onAuthStateChanged, signInWithPopup, signInWithEmailAndPassword, signOut,
@@ -330,7 +330,7 @@ function Dashboard({ tracks, progress, activity }: { tracks: CurriculumTrack[]; 
   </>;
 }
 
-function Metric({ label, value, detail }: { label: string; value: string; detail?: React.ReactNode }) {
+function Metric({ label, value, detail }: { label: string; value: string; detail?: ReactNode }) {
   return <div className="panel"><p className="muted text-sm">{label}</p><p className="text-3xl font-bold mt-2">{value}</p>{detail && <div className="muted text-xs mt-1">{detail}</div>}</div>;
 }
 
