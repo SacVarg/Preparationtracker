@@ -1,0 +1,2526 @@
+[
+  {
+    "id": "java",
+    "title": "Java (basics to advanced)",
+    "slug": "java",
+    "description": "Editable learning path for backend engineering.",
+    "icon": "book",
+    "orderIndex": 1,
+    "isCore": true,
+    "isArchived": false,
+    "modules": [
+      {
+        "id": "java-m1",
+        "title": "Java Foundations",
+        "orderIndex": 1,
+        "estimatedHours": 12,
+        "topics": [
+          {
+            "id": "java-m1-t1",
+            "title": "JDK/JRE/JVM",
+            "orderIndex": 1,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m1-t2",
+            "title": "Setup and IDE",
+            "orderIndex": 2,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m1-t3",
+            "title": "Syntax and data types",
+            "orderIndex": 3,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m1-t4",
+            "title": "Operators and control flow",
+            "orderIndex": 4,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m1-t5",
+            "title": "Loops and arrays",
+            "orderIndex": 5,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m1-t6",
+            "title": "Methods and strings",
+            "orderIndex": 6,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m1-t7",
+            "title": "Packages",
+            "orderIndex": 7,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m1-t8",
+            "title": "Maven and Gradle basics",
+            "orderIndex": 8,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          }
+        ]
+      },
+      {
+        "id": "java-m2",
+        "title": "Object-Oriented Programming",
+        "orderIndex": 2,
+        "estimatedHours": 19.5,
+        "topics": [
+          {
+            "id": "java-m2-t1",
+            "title": "Classes and objects",
+            "orderIndex": 1,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m2-t2",
+            "title": "Constructors",
+            "orderIndex": 2,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m2-t3",
+            "title": "Encapsulation",
+            "orderIndex": 3,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m2-t4",
+            "title": "Inheritance",
+            "orderIndex": 4,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m2-t5",
+            "title": "Polymorphism",
+            "orderIndex": 5,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m2-t6",
+            "title": "Abstraction",
+            "orderIndex": 6,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m2-t7",
+            "title": "Interfaces vs abstract classes",
+            "orderIndex": 7,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m2-t8",
+            "title": "Static and final",
+            "orderIndex": 8,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m2-t9",
+            "title": "this and super",
+            "orderIndex": 9,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m2-t10",
+            "title": "Inner classes and enums",
+            "orderIndex": 10,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m2-t11",
+            "title": "Records",
+            "orderIndex": 11,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m2-t12",
+            "title": "equals/hashCode/toString",
+            "orderIndex": 12,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m2-t13",
+            "title": "Immutability",
+            "orderIndex": 13,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          }
+        ]
+      },
+      {
+        "id": "java-m3",
+        "title": "SOLID and Design Patterns",
+        "orderIndex": 3,
+        "estimatedHours": 13.5,
+        "topics": [
+          {
+            "id": "java-m3-t1",
+            "title": "SOLID principles",
+            "orderIndex": 1,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m3-t2",
+            "title": "Singleton",
+            "orderIndex": 2,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m3-t3",
+            "title": "Factory",
+            "orderIndex": 3,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m3-t4",
+            "title": "Builder",
+            "orderIndex": 4,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m3-t5",
+            "title": "Strategy",
+            "orderIndex": 5,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m3-t6",
+            "title": "Observer",
+            "orderIndex": 6,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m3-t7",
+            "title": "Decorator",
+            "orderIndex": 7,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m3-t8",
+            "title": "Adapter",
+            "orderIndex": 8,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m3-t9",
+            "title": "Dependency injection concept",
+            "orderIndex": 9,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          }
+        ]
+      },
+      {
+        "id": "java-m4",
+        "title": "Exceptions and I/O",
+        "orderIndex": 4,
+        "estimatedHours": 12,
+        "topics": [
+          {
+            "id": "java-m4-t1",
+            "title": "Checked vs unchecked",
+            "orderIndex": 1,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m4-t2",
+            "title": "try-catch-finally",
+            "orderIndex": 2,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m4-t3",
+            "title": "Try-with-resources",
+            "orderIndex": 3,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m4-t4",
+            "title": "Custom exceptions",
+            "orderIndex": 4,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m4-t5",
+            "title": "File I/O",
+            "orderIndex": 5,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m4-t6",
+            "title": "NIO.2",
+            "orderIndex": 6,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m4-t7",
+            "title": "Serialization",
+            "orderIndex": 7,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m4-t8",
+            "title": "JSON handling basics",
+            "orderIndex": 8,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          }
+        ]
+      },
+      {
+        "id": "java-m5",
+        "title": "Collections Framework",
+        "orderIndex": 5,
+        "estimatedHours": 13.5,
+        "topics": [
+          {
+            "id": "java-m5-t1",
+            "title": "List and Set",
+            "orderIndex": 1,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m5-t2",
+            "title": "Map and Queue/Deque",
+            "orderIndex": 2,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m5-t3",
+            "title": "ArrayList vs LinkedList",
+            "orderIndex": 3,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m5-t4",
+            "title": "HashMap internals",
+            "orderIndex": 4,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m5-t5",
+            "title": "TreeMap and LinkedHashMap",
+            "orderIndex": 5,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m5-t6",
+            "title": "Iterator",
+            "orderIndex": 6,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m5-t7",
+            "title": "Comparable vs Comparator",
+            "orderIndex": 7,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m5-t8",
+            "title": "Collections utilities",
+            "orderIndex": 8,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m5-t9",
+            "title": "ConcurrentHashMap",
+            "orderIndex": 9,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          }
+        ]
+      },
+      {
+        "id": "java-m6",
+        "title": "Generics and Functional Java",
+        "orderIndex": 6,
+        "estimatedHours": 12,
+        "topics": [
+          {
+            "id": "java-m6-t1",
+            "title": "Generics and bounded types",
+            "orderIndex": 1,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m6-t2",
+            "title": "Wildcards",
+            "orderIndex": 2,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m6-t3",
+            "title": "Lambdas",
+            "orderIndex": 3,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m6-t4",
+            "title": "Functional interfaces",
+            "orderIndex": 4,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m6-t5",
+            "title": "Method references",
+            "orderIndex": 5,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m6-t6",
+            "title": "Stream API",
+            "orderIndex": 6,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m6-t7",
+            "title": "Optional and Collectors",
+            "orderIndex": 7,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m6-t8",
+            "title": "Parallel streams",
+            "orderIndex": 8,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          }
+        ]
+      },
+      {
+        "id": "java-m7",
+        "title": "Modern Java (9 to 21+)",
+        "orderIndex": 7,
+        "estimatedHours": 9,
+        "topics": [
+          {
+            "id": "java-m7-t1",
+            "title": "var and text blocks",
+            "orderIndex": 1,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m7-t2",
+            "title": "Records and sealed classes",
+            "orderIndex": 2,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m7-t3",
+            "title": "Pattern matching",
+            "orderIndex": 3,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m7-t4",
+            "title": "Switch expressions",
+            "orderIndex": 4,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m7-t5",
+            "title": "Virtual threads",
+            "orderIndex": 5,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m7-t6",
+            "title": "Structured concurrency overview",
+            "orderIndex": 6,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          }
+        ]
+      },
+      {
+        "id": "java-m8",
+        "title": "Multithreading and Concurrency",
+        "orderIndex": 8,
+        "estimatedHours": 12,
+        "topics": [
+          {
+            "id": "java-m8-t1",
+            "title": "Threads and Runnable/Callable",
+            "orderIndex": 1,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m8-t2",
+            "title": "Synchronization and volatile",
+            "orderIndex": 2,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m8-t3",
+            "title": "Locks",
+            "orderIndex": 3,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m8-t4",
+            "title": "ExecutorService",
+            "orderIndex": 4,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m8-t5",
+            "title": "CompletableFuture",
+            "orderIndex": 5,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m8-t6",
+            "title": "Atomic classes",
+            "orderIndex": 6,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m8-t7",
+            "title": "Deadlocks and thread pools",
+            "orderIndex": 7,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m8-t8",
+            "title": "Java Memory Model",
+            "orderIndex": 8,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          }
+        ]
+      },
+      {
+        "id": "java-m9",
+        "title": "JVM Internals and Performance",
+        "orderIndex": 9,
+        "estimatedHours": 10.5,
+        "topics": [
+          {
+            "id": "java-m9-t1",
+            "title": "Heap, stack and metaspace",
+            "orderIndex": 1,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m9-t2",
+            "title": "Class loading",
+            "orderIndex": 2,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m9-t3",
+            "title": "Garbage collectors",
+            "orderIndex": 3,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m9-t4",
+            "title": "GC tuning basics",
+            "orderIndex": 4,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m9-t5",
+            "title": "Profiling",
+            "orderIndex": 5,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m9-t6",
+            "title": "Memory leaks",
+            "orderIndex": 6,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m9-t7",
+            "title": "JIT",
+            "orderIndex": 7,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          }
+        ]
+      },
+      {
+        "id": "java-m10",
+        "title": "Testing in Java",
+        "orderIndex": 10,
+        "estimatedHours": 9,
+        "topics": [
+          {
+            "id": "java-m10-t1",
+            "title": "JUnit 5",
+            "orderIndex": 1,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m10-t2",
+            "title": "Mockito",
+            "orderIndex": 2,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m10-t3",
+            "title": "AssertJ",
+            "orderIndex": 3,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m10-t4",
+            "title": "TDD",
+            "orderIndex": 4,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m10-t5",
+            "title": "Test pyramid",
+            "orderIndex": 5,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "java-m10-t6",
+            "title": "Coverage",
+            "orderIndex": 6,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          }
+        ]
+      }
+    ],
+    "milestones": []
+  },
+  {
+    "id": "spring-boot",
+    "title": "Spring Boot",
+    "slug": "spring-boot",
+    "description": "Editable learning path for backend engineering.",
+    "icon": "book",
+    "orderIndex": 2,
+    "isCore": true,
+    "isArchived": false,
+    "modules": [
+      {
+        "id": "spring-boot-m1",
+        "title": "Spring Core",
+        "orderIndex": 1,
+        "estimatedHours": 12,
+        "topics": [
+          {
+            "id": "spring-boot-m1-t1",
+            "title": "IoC and DI",
+            "orderIndex": 1,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m1-t2",
+            "title": "Beans and scopes",
+            "orderIndex": 2,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m1-t3",
+            "title": "Bean lifecycle",
+            "orderIndex": 3,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m1-t4",
+            "title": "Component stereotypes",
+            "orderIndex": 4,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m1-t5",
+            "title": "Configuration classes and profiles",
+            "orderIndex": 5,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m1-t6",
+            "title": "Properties and YAML",
+            "orderIndex": 6,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m1-t7",
+            "title": "Value and ConfigurationProperties",
+            "orderIndex": 7,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m1-t8",
+            "title": "AOP basics",
+            "orderIndex": 8,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          }
+        ]
+      },
+      {
+        "id": "spring-boot-m2",
+        "title": "Spring Boot Fundamentals",
+        "orderIndex": 2,
+        "estimatedHours": 9,
+        "topics": [
+          {
+            "id": "spring-boot-m2-t1",
+            "title": "Auto-configuration",
+            "orderIndex": 1,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m2-t2",
+            "title": "Starters and project structure",
+            "orderIndex": 2,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m2-t3",
+            "title": "Actuator",
+            "orderIndex": 3,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m2-t4",
+            "title": "DevTools",
+            "orderIndex": 4,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m2-t5",
+            "title": "SLF4J and Logback",
+            "orderIndex": 5,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m2-t6",
+            "title": "Embedded server",
+            "orderIndex": 6,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          }
+        ]
+      },
+      {
+        "id": "spring-boot-m3",
+        "title": "REST APIs",
+        "orderIndex": 3,
+        "estimatedHours": 15,
+        "topics": [
+          {
+            "id": "spring-boot-m3-t1",
+            "title": "RestController and mappings",
+            "orderIndex": 1,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m3-t2",
+            "title": "Path and query params",
+            "orderIndex": 2,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m3-t3",
+            "title": "DTOs",
+            "orderIndex": 3,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m3-t4",
+            "title": "Validation",
+            "orderIndex": 4,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m3-t5",
+            "title": "ResponseEntity",
+            "orderIndex": 5,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m3-t6",
+            "title": "Global exception handling",
+            "orderIndex": 6,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m3-t7",
+            "title": "API versioning",
+            "orderIndex": 7,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m3-t8",
+            "title": "Pagination and sorting",
+            "orderIndex": 8,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m3-t9",
+            "title": "HATEOAS awareness",
+            "orderIndex": 9,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m3-t10",
+            "title": "OpenAPI and Swagger",
+            "orderIndex": 10,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          }
+        ]
+      },
+      {
+        "id": "spring-boot-m4",
+        "title": "Data Access",
+        "orderIndex": 4,
+        "estimatedHours": 15,
+        "topics": [
+          {
+            "id": "spring-boot-m4-t1",
+            "title": "Relational basics",
+            "orderIndex": 1,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m4-t2",
+            "title": "Spring Data JPA",
+            "orderIndex": 2,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m4-t3",
+            "title": "Entities and relationships",
+            "orderIndex": 3,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m4-t4",
+            "title": "Fetch types and N+1",
+            "orderIndex": 4,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m4-t5",
+            "title": "JPQL and derived queries",
+            "orderIndex": 5,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m4-t6",
+            "title": "Specifications",
+            "orderIndex": 6,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m4-t7",
+            "title": "Transactions",
+            "orderIndex": 7,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m4-t8",
+            "title": "Flyway and Liquibase",
+            "orderIndex": 8,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m4-t9",
+            "title": "Projections and auditing",
+            "orderIndex": 9,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m4-t10",
+            "title": "HikariCP",
+            "orderIndex": 10,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          }
+        ]
+      },
+      {
+        "id": "spring-boot-m5",
+        "title": "Spring Security",
+        "orderIndex": 5,
+        "estimatedHours": 12,
+        "topics": [
+          {
+            "id": "spring-boot-m5-t1",
+            "title": "Authentication vs authorization",
+            "orderIndex": 1,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m5-t2",
+            "title": "Filter chain",
+            "orderIndex": 2,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m5-t3",
+            "title": "Password encoding",
+            "orderIndex": 3,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m5-t4",
+            "title": "JWT",
+            "orderIndex": 4,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m5-t5",
+            "title": "Method security",
+            "orderIndex": 5,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m5-t6",
+            "title": "Roles and permissions",
+            "orderIndex": 6,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m5-t7",
+            "title": "CORS and CSRF",
+            "orderIndex": 7,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m5-t8",
+            "title": "OAuth2 and OIDC",
+            "orderIndex": 8,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          }
+        ]
+      },
+      {
+        "id": "spring-boot-m6",
+        "title": "Testing Spring Boot",
+        "orderIndex": 6,
+        "estimatedHours": 9,
+        "topics": [
+          {
+            "id": "spring-boot-m6-t1",
+            "title": "SpringBootTest",
+            "orderIndex": 1,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m6-t2",
+            "title": "WebMvcTest and DataJpaTest",
+            "orderIndex": 2,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m6-t3",
+            "title": "MockMvc",
+            "orderIndex": 3,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m6-t4",
+            "title": "Testcontainers",
+            "orderIndex": 4,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m6-t5",
+            "title": "Mocking beans",
+            "orderIndex": 5,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m6-t6",
+            "title": "Integration tests",
+            "orderIndex": 6,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          }
+        ]
+      },
+      {
+        "id": "spring-boot-m7",
+        "title": "Caching, Async and Scheduling",
+        "orderIndex": 7,
+        "estimatedHours": 9,
+        "topics": [
+          {
+            "id": "spring-boot-m7-t1",
+            "title": "Cacheable",
+            "orderIndex": 1,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m7-t2",
+            "title": "Redis cache",
+            "orderIndex": 2,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m7-t3",
+            "title": "Async",
+            "orderIndex": 3,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m7-t4",
+            "title": "Scheduled",
+            "orderIndex": 4,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m7-t5",
+            "title": "Retries",
+            "orderIndex": 5,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m7-t6",
+            "title": "Events",
+            "orderIndex": 6,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          }
+        ]
+      },
+      {
+        "id": "spring-boot-m8",
+        "title": "Messaging and Integration",
+        "orderIndex": 8,
+        "estimatedHours": 9,
+        "topics": [
+          {
+            "id": "spring-boot-m8-t1",
+            "title": "Kafka and RabbitMQ",
+            "orderIndex": 1,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m8-t2",
+            "title": "Producers and consumers",
+            "orderIndex": 2,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m8-t3",
+            "title": "Idempotency",
+            "orderIndex": 3,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m8-t4",
+            "title": "Dead-letter queues",
+            "orderIndex": 4,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m8-t5",
+            "title": "REST clients",
+            "orderIndex": 5,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m8-t6",
+            "title": "Resilience4j",
+            "orderIndex": 6,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          }
+        ]
+      },
+      {
+        "id": "spring-boot-m9",
+        "title": "Microservices with Spring",
+        "orderIndex": 9,
+        "estimatedHours": 12,
+        "topics": [
+          {
+            "id": "spring-boot-m9-t1",
+            "title": "Monolith vs microservices",
+            "orderIndex": 1,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m9-t2",
+            "title": "Service discovery",
+            "orderIndex": 2,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m9-t3",
+            "title": "API gateway",
+            "orderIndex": 3,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m9-t4",
+            "title": "Config server",
+            "orderIndex": 4,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m9-t5",
+            "title": "Distributed tracing",
+            "orderIndex": 5,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m9-t6",
+            "title": "Saga pattern",
+            "orderIndex": 6,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m9-t7",
+            "title": "Eventual consistency",
+            "orderIndex": 7,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m9-t8",
+            "title": "Inter-service communication",
+            "orderIndex": 8,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          }
+        ]
+      },
+      {
+        "id": "spring-boot-m10",
+        "title": "Production Readiness",
+        "orderIndex": 10,
+        "estimatedHours": 10.5,
+        "topics": [
+          {
+            "id": "spring-boot-m10-t1",
+            "title": "Actuator and Micrometer",
+            "orderIndex": 1,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m10-t2",
+            "title": "Prometheus and Grafana",
+            "orderIndex": 2,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m10-t3",
+            "title": "Structured logging",
+            "orderIndex": 3,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m10-t4",
+            "title": "Docker image build",
+            "orderIndex": 4,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m10-t5",
+            "title": "Graceful shutdown",
+            "orderIndex": 5,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m10-t6",
+            "title": "Health probes",
+            "orderIndex": 6,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "spring-boot-m10-t7",
+            "title": "Performance tuning",
+            "orderIndex": 7,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          }
+        ]
+      }
+    ],
+    "milestones": []
+  },
+  {
+    "id": "databases-sql",
+    "title": "Databases and SQL",
+    "slug": "databases-sql",
+    "description": "Editable learning path for backend engineering.",
+    "icon": "book",
+    "orderIndex": 3,
+    "isCore": false,
+    "isArchived": false,
+    "modules": [
+      {
+        "id": "databases-sql-m1",
+        "title": "SQL Foundations",
+        "orderIndex": 1,
+        "estimatedHours": 9,
+        "topics": [
+          {
+            "id": "databases-sql-m1-t1",
+            "title": "SQL fundamentals",
+            "orderIndex": 1,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "databases-sql-m1-t2",
+            "title": "Filtering and sorting",
+            "orderIndex": 2,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "databases-sql-m1-t3",
+            "title": "Joins",
+            "orderIndex": 3,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "databases-sql-m1-t4",
+            "title": "Aggregations and GROUP BY",
+            "orderIndex": 4,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "databases-sql-m1-t5",
+            "title": "Subqueries",
+            "orderIndex": 5,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "databases-sql-m1-t6",
+            "title": "Window functions",
+            "orderIndex": 6,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          }
+        ]
+      },
+      {
+        "id": "databases-sql-m2",
+        "title": "Database Design and Performance",
+        "orderIndex": 2,
+        "estimatedHours": 9,
+        "topics": [
+          {
+            "id": "databases-sql-m2-t1",
+            "title": "Indexes and query plans",
+            "orderIndex": 1,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "databases-sql-m2-t2",
+            "title": "Normalization",
+            "orderIndex": 2,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "databases-sql-m2-t3",
+            "title": "Schema design",
+            "orderIndex": 3,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "databases-sql-m2-t4",
+            "title": "Transactions and isolation levels",
+            "orderIndex": 4,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "databases-sql-m2-t5",
+            "title": "ACID",
+            "orderIndex": 5,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "databases-sql-m2-t6",
+            "title": "Locking",
+            "orderIndex": 6,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          }
+        ]
+      },
+      {
+        "id": "databases-sql-m3",
+        "title": "NoSQL Overview",
+        "orderIndex": 3,
+        "estimatedHours": 4.5,
+        "topics": [
+          {
+            "id": "databases-sql-m3-t1",
+            "title": "MongoDB overview",
+            "orderIndex": 1,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "databases-sql-m3-t2",
+            "title": "Redis overview",
+            "orderIndex": 2,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "databases-sql-m3-t3",
+            "title": "Choosing SQL vs NoSQL",
+            "orderIndex": 3,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          }
+        ]
+      }
+    ],
+    "milestones": []
+  },
+  {
+    "id": "data-structures-algorithms",
+    "title": "Data Structures and Algorithms",
+    "slug": "data-structures-algorithms",
+    "description": "Editable learning path for backend engineering.",
+    "icon": "book",
+    "orderIndex": 4,
+    "isCore": false,
+    "isArchived": false,
+    "modules": [
+      {
+        "id": "data-structures-algorithms-m1",
+        "title": "Foundations",
+        "orderIndex": 1,
+        "estimatedHours": 7.5,
+        "topics": [
+          {
+            "id": "data-structures-algorithms-m1-t1",
+            "title": "Complexity analysis",
+            "orderIndex": 1,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "data-structures-algorithms-m1-t2",
+            "title": "Arrays and strings",
+            "orderIndex": 2,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "data-structures-algorithms-m1-t3",
+            "title": "Hashing",
+            "orderIndex": 3,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "data-structures-algorithms-m1-t4",
+            "title": "Linked lists",
+            "orderIndex": 4,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "data-structures-algorithms-m1-t5",
+            "title": "Stacks and queues",
+            "orderIndex": 5,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          }
+        ]
+      },
+      {
+        "id": "data-structures-algorithms-m2",
+        "title": "Trees and Graphs",
+        "orderIndex": 2,
+        "estimatedHours": 7.5,
+        "topics": [
+          {
+            "id": "data-structures-algorithms-m2-t1",
+            "title": "Trees and BSTs",
+            "orderIndex": 1,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "data-structures-algorithms-m2-t2",
+            "title": "Heaps",
+            "orderIndex": 2,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "data-structures-algorithms-m2-t3",
+            "title": "Graphs",
+            "orderIndex": 3,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "data-structures-algorithms-m2-t4",
+            "title": "BFS and DFS",
+            "orderIndex": 4,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "data-structures-algorithms-m2-t5",
+            "title": "Recursion and backtracking",
+            "orderIndex": 5,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          }
+        ]
+      },
+      {
+        "id": "data-structures-algorithms-m3",
+        "title": "Problem-Solving Patterns",
+        "orderIndex": 3,
+        "estimatedHours": 7.5,
+        "topics": [
+          {
+            "id": "data-structures-algorithms-m3-t1",
+            "title": "Sorting and searching",
+            "orderIndex": 1,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "data-structures-algorithms-m3-t2",
+            "title": "Two pointers",
+            "orderIndex": 2,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "data-structures-algorithms-m3-t3",
+            "title": "Sliding window",
+            "orderIndex": 3,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "data-structures-algorithms-m3-t4",
+            "title": "Dynamic programming basics",
+            "orderIndex": 4,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "data-structures-algorithms-m3-t5",
+            "title": "Greedy",
+            "orderIndex": 5,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          }
+        ]
+      }
+    ],
+    "milestones": []
+  },
+  {
+    "id": "system-design",
+    "title": "System Design and Architecture",
+    "slug": "system-design",
+    "description": "Editable learning path for backend engineering.",
+    "icon": "book",
+    "orderIndex": 5,
+    "isCore": false,
+    "isArchived": false,
+    "modules": [
+      {
+        "id": "system-design-m1",
+        "title": "Architecture Foundations",
+        "orderIndex": 1,
+        "estimatedHours": 9,
+        "topics": [
+          {
+            "id": "system-design-m1-t1",
+            "title": "Scalability basics",
+            "orderIndex": 1,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "system-design-m1-t2",
+            "title": "Load balancing",
+            "orderIndex": 2,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "system-design-m1-t3",
+            "title": "Caching strategies",
+            "orderIndex": 3,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "system-design-m1-t4",
+            "title": "Database sharding and replication",
+            "orderIndex": 4,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "system-design-m1-t5",
+            "title": "CAP theorem",
+            "orderIndex": 5,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "system-design-m1-t6",
+            "title": "Message queues",
+            "orderIndex": 6,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          }
+        ]
+      },
+      {
+        "id": "system-design-m2",
+        "title": "Service Design",
+        "orderIndex": 2,
+        "estimatedHours": 9,
+        "topics": [
+          {
+            "id": "system-design-m2-t1",
+            "title": "API design",
+            "orderIndex": 1,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "system-design-m2-t2",
+            "title": "Rate limiting",
+            "orderIndex": 2,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "system-design-m2-t3",
+            "title": "Consistency models",
+            "orderIndex": 3,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "system-design-m2-t4",
+            "title": "Design a URL shortener",
+            "orderIndex": 4,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "system-design-m2-t5",
+            "title": "Design a notification system",
+            "orderIndex": 5,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "system-design-m2-t6",
+            "title": "Design a chat system",
+            "orderIndex": 6,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          }
+        ]
+      },
+      {
+        "id": "system-design-m3",
+        "title": "Low-Level Design",
+        "orderIndex": 3,
+        "estimatedHours": 4.5,
+        "topics": [
+          {
+            "id": "system-design-m3-t1",
+            "title": "OOP design problems",
+            "orderIndex": 1,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "system-design-m3-t2",
+            "title": "Component boundaries",
+            "orderIndex": 2,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "system-design-m3-t3",
+            "title": "Trade-offs and extensibility",
+            "orderIndex": 3,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          }
+        ]
+      }
+    ],
+    "milestones": []
+  },
+  {
+    "id": "tools-devops",
+    "title": "Tools and DevOps",
+    "slug": "tools-devops",
+    "description": "Editable learning path for backend engineering.",
+    "icon": "book",
+    "orderIndex": 6,
+    "isCore": false,
+    "isArchived": false,
+    "modules": [
+      {
+        "id": "tools-devops-m1",
+        "title": "Developer Workflow",
+        "orderIndex": 1,
+        "estimatedHours": 7.5,
+        "topics": [
+          {
+            "id": "tools-devops-m1-t1",
+            "title": "Git",
+            "orderIndex": 1,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "tools-devops-m1-t2",
+            "title": "Branching workflows",
+            "orderIndex": 2,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "tools-devops-m1-t3",
+            "title": "Linux basics",
+            "orderIndex": 3,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "tools-devops-m1-t4",
+            "title": "Shell basics",
+            "orderIndex": 4,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "tools-devops-m1-t5",
+            "title": "Maven and Gradle",
+            "orderIndex": 5,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          }
+        ]
+      },
+      {
+        "id": "tools-devops-m2",
+        "title": "Containers and Delivery",
+        "orderIndex": 2,
+        "estimatedHours": 7.5,
+        "topics": [
+          {
+            "id": "tools-devops-m2-t1",
+            "title": "Docker",
+            "orderIndex": 1,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "tools-devops-m2-t2",
+            "title": "Docker Compose",
+            "orderIndex": 2,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "tools-devops-m2-t3",
+            "title": "CI/CD",
+            "orderIndex": 3,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "tools-devops-m2-t4",
+            "title": "GitHub Actions",
+            "orderIndex": 4,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "tools-devops-m2-t5",
+            "title": "Kubernetes basics",
+            "orderIndex": 5,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          }
+        ]
+      },
+      {
+        "id": "tools-devops-m3",
+        "title": "Cloud and Operations",
+        "orderIndex": 3,
+        "estimatedHours": 3,
+        "topics": [
+          {
+            "id": "tools-devops-m3-t1",
+            "title": "AWS/Azure/GCP core services",
+            "orderIndex": 1,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "tools-devops-m3-t2",
+            "title": "Basic observability",
+            "orderIndex": 2,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          }
+        ]
+      }
+    ],
+    "milestones": []
+  },
+  {
+    "id": "web-api",
+    "title": "Web and API Fundamentals",
+    "slug": "web-api",
+    "description": "Editable learning path for backend engineering.",
+    "icon": "book",
+    "orderIndex": 7,
+    "isCore": false,
+    "isArchived": false,
+    "modules": [
+      {
+        "id": "web-api-m1",
+        "title": "HTTP and REST",
+        "orderIndex": 1,
+        "estimatedHours": 7.5,
+        "topics": [
+          {
+            "id": "web-api-m1-t1",
+            "title": "HTTP and HTTPS",
+            "orderIndex": 1,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "web-api-m1-t2",
+            "title": "REST principles",
+            "orderIndex": 2,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "web-api-m1-t3",
+            "title": "Status codes",
+            "orderIndex": 3,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "web-api-m1-t4",
+            "title": "Idempotency",
+            "orderIndex": 4,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "web-api-m1-t5",
+            "title": "Authentication schemes",
+            "orderIndex": 5,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          }
+        ]
+      },
+      {
+        "id": "web-api-m2",
+        "title": "API Technologies and Security",
+        "orderIndex": 2,
+        "estimatedHours": 6,
+        "topics": [
+          {
+            "id": "web-api-m2-t1",
+            "title": "gRPC overview",
+            "orderIndex": 1,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "web-api-m2-t2",
+            "title": "GraphQL overview",
+            "orderIndex": 2,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "web-api-m2-t3",
+            "title": "WebSockets",
+            "orderIndex": 3,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "web-api-m2-t4",
+            "title": "OWASP Top 10 basics",
+            "orderIndex": 4,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          }
+        ]
+      }
+    ],
+    "milestones": []
+  },
+  {
+    "id": "interview-career",
+    "title": "Interview and Career Readiness",
+    "slug": "interview-career",
+    "description": "Editable learning path for backend engineering.",
+    "icon": "book",
+    "orderIndex": 8,
+    "isCore": false,
+    "isArchived": false,
+    "modules": [
+      {
+        "id": "interview-career-m1",
+        "title": "Career Materials",
+        "orderIndex": 1,
+        "estimatedHours": 6,
+        "topics": [
+          {
+            "id": "interview-career-m1-t1",
+            "title": "Resume",
+            "orderIndex": 1,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "interview-career-m1-t2",
+            "title": "Project portfolio",
+            "orderIndex": 2,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "interview-career-m1-t3",
+            "title": "GitHub activity",
+            "orderIndex": 3,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "interview-career-m1-t4",
+            "title": "Open source contributions",
+            "orderIndex": 4,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          }
+        ]
+      },
+      {
+        "id": "interview-career-m2",
+        "title": "Interview Practice",
+        "orderIndex": 2,
+        "estimatedHours": 7.5,
+        "topics": [
+          {
+            "id": "interview-career-m2-t1",
+            "title": "Behavioural questions using STAR",
+            "orderIndex": 1,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "interview-career-m2-t2",
+            "title": "Mock interviews",
+            "orderIndex": 2,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "interview-career-m2-t3",
+            "title": "Java interview question bank",
+            "orderIndex": 3,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "interview-career-m2-t4",
+            "title": "Spring interview question bank",
+            "orderIndex": 4,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "interview-career-m2-t5",
+            "title": "Communicating trade-offs",
+            "orderIndex": 5,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          }
+        ]
+      },
+      {
+        "id": "interview-career-m3",
+        "title": "Capstone",
+        "orderIndex": 3,
+        "estimatedHours": 6,
+        "topics": [
+          {
+            "id": "interview-career-m3-t1",
+            "title": "Full Spring Boot service",
+            "orderIndex": 1,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "interview-career-m3-t2",
+            "title": "Automated tests",
+            "orderIndex": 2,
+            "estimatedHours": 1,
+            "difficulty": "BASIC",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "interview-career-m3-t3",
+            "title": "Docker packaging",
+            "orderIndex": 3,
+            "estimatedHours": 1,
+            "difficulty": "INTERMEDIATE",
+            "resourceLinks": [],
+            "isCustom": false
+          },
+          {
+            "id": "interview-career-m3-t4",
+            "title": "CI pipeline",
+            "orderIndex": 4,
+            "estimatedHours": 1,
+            "difficulty": "ADVANCED",
+            "resourceLinks": [],
+            "isCustom": false
+          }
+        ]
+      }
+    ],
+    "milestones": []
+  }
+]
