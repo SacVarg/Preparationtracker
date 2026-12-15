@@ -1,5 +1,6 @@
 import {beforeAll,afterAll,beforeEach,describe,it} from 'vitest';
-import {initializeTestEnvironment,RulesTestEnvironment,assertFails,assertSucceeds} from '@firebase/rules-unit-testing';
+import {initializeTestEnvironment,assertFails,assertSucceeds} from '@firebase/rules-unit-testing';
+import type {RulesTestEnvironment} from '@firebase/rules-unit-testing';
 import {doc,getDoc,setDoc,updateDoc} from 'firebase/firestore';
 import {readFileSync} from 'node:fs';
 let env:RulesTestEnvironment;
