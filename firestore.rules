@@ -1,25 +1,192 @@
 rules_version = '2';
 service cloud.firestore {
- match /databases/{database}/documents {
-  function signedIn(){return request.auth != null;}
-  function admin(){return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));}
-  function active(){return signedIn() && exists(/databases/$(database)/documents/users/$(request.auth.uid)) && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.active == true;}
-  function self(uid){return signedIn() && request.auth.uid == uid;}
-  function verified(){return signedIn() && request.auth.token.email_verified == true && request.auth.token.email is string;}
-  function inviteExists(){return verified() && exists(/databases/$(database)/documents/invites/$(request.auth.token.email.lower()));}
-  function invited(){return inviteExists() && get(/databases/$(database)/documents/invites/$(request.auth.token.email.lower())).data.active == true;}
-  function visibility(){return get(/databases/$(database)/documents/settings/app).data.visibility;}
-  match /admins/{uid}{allow read: if admin() || self(uid);allow create,update,delete: if admin();}
-  match /invites/{email}{allow get: if signedIn() && request.auth.token.email_verified == true && request.auth.token.email.lower() == email || admin();allow list: if admin();allow create,update,delete: if admin();}
-  match /users/{uid}{allow get: if self(uid) || admin();allow list: if admin();allow create: if self(uid) && verified() && ((invited() && request.resource.data.email == request.auth.token.email && request.resource.data.role == get(/databases/$(database)/documents/invites/$(request.auth.token.email.lower())).data.role) || exists(/databases/$(database)/documents/admins/$(uid))) && request.resource.data.active == true && request.resource.data.keys().hasOnly(['name','email','role','active','targetRole','createdAt']);allow update: if (self(uid) && active() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','targetRole'])) || admin();allow delete: if admin();
-   match /progress/{trackId}{allow read,write: if active() && (self(uid) || admin());}
-   match /activity/{activityId}{allow read: if active() && (self(uid) || admin());allow create: if active() && self(uid) && request.resource.data.keys().hasOnly(['type','refId','message','createdAt']);allow update,delete: if admin();}
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+    function self(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+    function admin() {
+      return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    function active() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.active == true;
+    }
+    function verified() {
+      return signedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email is string;
+    }
+    function invitePath() {
+      return /databases/$(database)/documents/invites/$(request.auth.token.email.lower());
+    }
+    function hasActiveInvite() {
+      return verified()
+        && exists(invitePath())
+        && get(invitePath()).data.active == true;
+    }
+    function validProfileCreate(uid) {
+      return request.resource.data.keys().hasAll(['name', 'email', 'role', 'active', 'targetRole', 'createdAt'])
+        && request.resource.data.keys().hasOnly(['name', 'email', 'role', 'active', 'targetRole', 'createdAt'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 100
+        && request.resource.data.email is string
+        && request.resource.data.email.lower() == request.auth.token.email.lower()
+        && request.resource.data.active == true
+        && request.resource.data.targetRole is string
+        && request.resource.data.targetRole.size() <= 50
+        && request.resource.data.createdAt is timestamp
+        && (
+          (hasActiveInvite()
+            && get(invitePath()).data.role in ['USER', 'ADMIN']
+            && request.resource.data.role == get(invitePath()).data.role)
+          || (exists(/databases/$(database)/documents/admins/$(uid))
+            && request.resource.data.role == 'ADMIN')
+        );
+    }
+    function validStats() {
+      return request.resource.data.keys().hasAll([
+          'overallPercent', 'trackPercents', 'topicsCompleted', 'hoursTotal',
+          'streak', 'lastActiveDate', 'achievedMilestones'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'overallPercent', 'trackPercents', 'topicsCompleted', 'topicsInProgress',
+          'topicsPending', 'hoursTotal', 'streak', 'lastActiveDate', 'achievedMilestones'
+        ])
+        && request.resource.data.overallPercent is number
+        && request.resource.data.overallPercent >= 0
+        && request.resource.data.overallPercent <= 100
+        && request.resource.data.trackPercents is map
+        && request.resource.data.trackPercents.keys().size() <= 20
+        && request.resource.data.topicsCompleted is int
+        && request.resource.data.topicsCompleted >= 0
+        && request.resource.data.topicsInProgress is int
+        && request.resource.data.topicsInProgress >= 0
+        && request.resource.data.topicsPending is int
+        && request.resource.data.topicsPending >= 0
+        && request.resource.data.hoursTotal is number
+        && request.resource.data.hoursTotal >= 0
+        && request.resource.data.hoursTotal <= 100000
+        && request.resource.data.streak is int
+        && request.resource.data.streak >= 0
+        && request.resource.data.streak <= 36500
+        && (request.resource.data.lastActiveDate == null || request.resource.data.lastActiveDate is string)
+        && request.resource.data.achievedMilestones is list
+        && request.resource.data.achievedMilestones.size() <= 100;
+    }
+    function validActivity() {
+      return request.resource.data.keys().hasAll(['type', 'refId', 'message', 'createdAt'])
+        && request.resource.data.keys().hasOnly(['type', 'refId', 'message', 'createdAt'])
+        && request.resource.data.type in ['PROGRESS_UPDATED', 'TOPIC_COMPLETED', 'MILESTONE_ACHIEVED']
+        && request.resource.data.refId is string
+        && request.resource.data.refId.size() <= 150
+        && request.resource.data.message is string
+        && request.resource.data.message.size() <= 240
+        && request.resource.data.createdAt is timestamp;
+    }
+
+    match /admins/{uid} {
+      allow get: if admin() || self(uid);
+      allow list: if admin();
+      allow create, update, delete: if admin();
+    }
+
+    match /invites/{email} {
+      allow get: if (signedIn()
+          && request.auth.token.email_verified == true
+          && request.auth.token.email.lower() == email)
+        || admin();
+      allow list: if admin();
+      allow create, update, delete: if admin()
+        && request.resource.data.keys().hasAll(['name', 'role', 'active', 'createdAt'])
+        && request.resource.data.keys().hasOnly(['name', 'role', 'active', 'invitedBy', 'createdAt'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 100
+        && request.resource.data.role in ['USER', 'ADMIN']
+        && request.resource.data.active is bool
+        && request.resource.data.createdAt is timestamp;
+    }
+
+    match /users/{uid} {
+      allow get: if self(uid) || admin();
+      allow list: if admin();
+      allow create: if self(uid) && validProfileCreate(uid);
+      allow update: if (self(uid) && active()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'targetRole'])
+          && request.resource.data.name is string
+          && request.resource.data.name.size() > 0
+          && request.resource.data.name.size() <= 100
+          && request.resource.data.targetRole is string
+          && request.resource.data.targetRole.size() <= 50)
+        || admin();
+      allow delete: if admin();
+
+      match /progress/{trackId} {
+        allow read: if active() && (self(uid) || admin());
+        allow create, update: if active() && (self(uid) || admin())
+          && request.resource.data.keys().size() <= 200;
+        allow delete: if active() && (self(uid) || admin());
+      }
+
+      match /activity/{activityId} {
+        allow read: if active() && (self(uid) || admin());
+        allow create: if active() && self(uid) && validActivity();
+        allow update, delete: if admin();
+      }
+    }
+
+    match /publicProfiles/{uid} {
+      allow get: if active() && (self(uid) || admin()
+        || get(/databases/$(database)/documents/settings/app).data.visibility == 'FULL');
+      allow list: if active()
+        && get(/databases/$(database)/documents/settings/app).data.visibility == 'FULL';
+      allow create, update: if active() && self(uid)
+        && request.resource.data.keys().hasAll(['displayName', 'initials'])
+        && request.resource.data.keys().hasOnly(['displayName', 'initials'])
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() <= 100
+        && request.resource.data.initials is string
+        && request.resource.data.initials.size() <= 4;
+      allow delete: if admin();
+    }
+
+    match /settings/{doc} {
+      allow read: if active();
+      allow create, update: if admin() && doc == 'app'
+        && request.resource.data.keys().hasAll(['visibility', 'defaultPlans'])
+        && request.resource.data.keys().hasOnly(['visibility', 'defaultPlans'])
+        && request.resource.data.visibility in ['FULL', 'ANONYMIZED']
+        && request.resource.data.defaultPlans is map
+        && request.resource.data.defaultPlans.keys().size() <= 20;
+      allow delete: if admin();
+    }
+
+    match /tracks/{trackId} {
+      allow read: if active();
+      allow create, update: if admin();
+      allow delete: if admin();
+    }
+
+    match /plans/{uid} {
+      allow read: if active() && (self(uid) || admin());
+      allow create, update: if active() && (self(uid) || admin())
+        && request.resource.data is map
+        && request.resource.data.keys().size() <= 20;
+      allow delete: if active() && (self(uid) || admin());
+    }
+
+    match /userStats/{uid} {
+      allow read: if active();
+      allow create, update: if active() && self(uid) && validStats();
+      allow delete: if admin();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
   }
-  match /publicProfiles/{uid}{allow get: if active() && (self(uid) || admin() || visibility() == 'FULL');allow list: if active() && visibility() == 'FULL';allow create,update: if active() && self(uid) && request.resource.data.keys().hasOnly(['displayName','initials']);allow delete: if admin();}
-  match /settings/{doc}{allow read: if active();allow write: if admin();}
-  match /tracks/{trackId}{allow read: if active();allow write: if admin();}
-  match /plans/{uid}{allow read,write: if active() && (self(uid) || admin());}
-  match /userStats/{uid}{allow read: if active();allow create,update: if active() && self(uid) && request.resource.data.keys().hasOnly(['overallPercent','trackPercents','topicsCompleted','hoursTotal','streak','lastActiveDate','achievedMilestones']) && request.resource.data.overallPercent is number && request.resource.data.overallPercent >= 0 && request.resource.data.overallPercent <= 100 && request.resource.data.topicsCompleted is int && request.resource.data.topicsCompleted >= 0 && request.resource.data.hoursTotal is number && request.resource.data.hoursTotal >= 0 && request.resource.data.streak is int && request.resource.data.streak >= 0;allow delete: if admin();}
-  match /{document=**}{allow read,write: if false;}
- }
 }
