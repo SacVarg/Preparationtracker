@@ -51,11 +51,11 @@ service cloud.firestore {
     function validStats() {
       return request.resource.data.keys().hasAll([
           'overallPercent', 'trackPercents', 'topicsCompleted', 'hoursTotal',
-          'streak', 'lastActiveDate', 'achievedMilestones'
+          'streak', 'lastActiveDate', 'achievedMilestones', 'active'
         ])
         && request.resource.data.keys().hasOnly([
           'overallPercent', 'trackPercents', 'topicsCompleted', 'topicsInProgress',
-          'topicsPending', 'hoursTotal', 'streak', 'lastActiveDate', 'achievedMilestones'
+          'topicsPending', 'hoursTotal', 'streak', 'lastActiveDate', 'achievedMilestones', 'active'
         ])
         && request.resource.data.overallPercent is number
         && request.resource.data.overallPercent >= 0
@@ -76,7 +76,8 @@ service cloud.firestore {
         && request.resource.data.streak <= 36500
         && (request.resource.data.lastActiveDate == null || request.resource.data.lastActiveDate is string)
         && request.resource.data.achievedMilestones is list
-        && request.resource.data.achievedMilestones.size() <= 100;
+        && request.resource.data.achievedMilestones.size() <= 100
+        && request.resource.data.active is bool;
     }
     function validActivity() {
       return request.resource.data.keys().hasAll(['type', 'refId', 'message', 'createdAt'])
@@ -182,8 +183,9 @@ service cloud.firestore {
     }
 
     match /userStats/{uid} {
-      allow read: if active();
+      allow read: if active() && resource.data.active == true;
       allow create, update: if active() && self(uid) && validStats();
+      allow update: if admin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['active']) && request.resource.data.active is bool;
       allow delete: if admin();
     }
 
