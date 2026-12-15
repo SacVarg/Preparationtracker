@@ -469,8 +469,11 @@ function Admin({ tracks, setTracks, settings, setSettings }: {
   const seed = async () => {
     try {
       const data = defaultCurriculum as CurriculumTrack[];
-      for (const track of data) if (!tracks.some(existing => existing.slug === track.slug)) {
+      const existingSnapshot = await getDocs(collection(db, 'tracks'));
+      const existingSlugs = new Set(existingSnapshot.docs.map(item => String(item.data().slug ?? '')));
+      for (const track of data) if (!existingSlugs.has(track.slug)) {
         await setDoc(doc(db, 'tracks', track.id), track);
+        existingSlugs.add(track.slug);
       }
       const snapshot = await getDocs(collection(db, 'tracks'));
       setTracks(snapshot.docs.map(item => ({ id: item.id, ...item.data() } as CurriculumTrack)).filter(track => !track.isArchived));
@@ -499,6 +502,26 @@ function Admin({ tracks, setTracks, settings, setSettings }: {
       setMessage('Custom track created. You can add modules and topics by editing its curriculum document.');
     } catch (error) { setMessage(messageForError(error)); }
   };
+  const exportProgress = async () => {
+    try {
+      const rows: string[][] = [['learner_name', 'learner_email', 'track_id', 'topic_id', 'status', 'hours_spent']];
+      for (const learner of users) {
+        const snapshot = await getDocs(collection(db, 'users', learner.uid, 'progress'));
+        for (const progressDoc of snapshot.docs) {
+          for (const [topicId, value] of Object.entries(progressDoc.data())) {
+            const entry = value as ProgressEntry;
+            rows.push([learner.name, learner.email, progressDoc.id, topicId, entry.status ?? 'NOT_STARTED', String(entry.hoursSpent ?? 0)]);
+          }
+        }
+      }
+      const csv = rows.map(row => row.map(value => '"' + String(value).replace(/"/g, '""') + '"').join(',')).join('\\r\\n');
+      const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+      const link = document.createElement('a');
+      link.href = url; link.download = 'backend-preparation-progress.csv'; link.click();
+      URL.revokeObjectURL(url);
+      setMessage('Progress CSV exported.');
+    } catch (error) { setMessage(messageForError(error)); }
+  };
   const saveVisibility = async () => {
     try {
       const next = { ...settings, visibility, defaultPlans: settings.defaultPlans ?? {} };
@@ -513,7 +536,7 @@ function Admin({ tracks, setTracks, settings, setSettings }: {
       <input className="border rounded p-2 bg-transparent" aria-label="Learner email" type="email" placeholder="Email" value={email} onChange={event => setEmail(event.target.value)}/>
       <button className="bg-blue-600 text-white rounded p-2" onClick={() => void invite()}>Add invite</button>
     </div></section>
-    <section className="panel mb-4"><h2 className="font-bold">Learners</h2><div className="mt-3">{users.map(item => <div key={item.uid} className="flex justify-between gap-3 border-t py-2 text-sm"><span>{item.name} · {item.email} <span className="muted">({item.active ? 'Active' : 'Inactive'})</span></span><button className="text-blue-600 underline" onClick={() => void toggleUser(item.uid, !item.active)}>{item.active ? 'Deactivate' : 'Reactivate'}</button></div>)}</div></section>
+    <section className="panel mb-4"><div className="flex justify-between gap-3"><h2 className="font-bold">Learners</h2><button className="text-sm text-blue-600 underline" onClick={() => void exportProgress()}>Export all progress CSV</button></div><div className="mt-3">{users.map(item => <div key={item.uid} className="flex justify-between gap-3 border-t py-2 text-sm"><span>{item.name} · {item.email} <span className="muted">({item.active ? 'Active' : 'Inactive'})</span></span><button className="text-blue-600 underline" onClick={() => void toggleUser(item.uid, !item.active)}>{item.active ? 'Deactivate' : 'Reactivate'}</button></div>)}</div></section>
     <section className="panel mb-4"><h2 className="font-bold">Curriculum manager</h2><p className="muted text-sm">{tracks.length} tracks available.</p><button className="bg-blue-600 text-white rounded p-2 mt-3" onClick={() => void seed()}>Import default curriculum</button>
       <div className="grid sm:grid-cols-[1fr_1fr_auto] gap-2 mt-4"><input className="border rounded p-2 bg-transparent" aria-label="New track title" placeholder="Custom track title" value={newTrackTitle} onChange={event => setNewTrackTitle(event.target.value)}/><input className="border rounded p-2 bg-transparent" aria-label="New track slug" placeholder="track-slug" value={newTrackSlug} onChange={event => setNewTrackSlug(event.target.value)}/><button className="border rounded p-2" onClick={() => void createTrack()}>Add track</button></div>
       <p className="muted text-xs mt-2">Track creation is available here. Module/topic editing and reorder/archive controls are still being completed.</p>
