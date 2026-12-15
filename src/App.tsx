@@ -14,6 +14,7 @@ import {
   moduleTimelineStatus, projectFinishDate, topicStatusCounts, type ProgressEntry, type Status, type Topic, type Track
 } from './lib/progress';
 import type { User } from 'firebase/auth';
+import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import {
   BookOpen, CalendarDays, ChartNoAxesCombined, Users, ShieldCheck, LogOut,
   Search, Flame, Clock3, CheckCircle2, Circle, CircleDot, Moon, Sun
@@ -144,7 +145,7 @@ export default function App() {
     const allDates = [...new Set([...activity.map(item => activityDate(item)).filter(Boolean), now])];
     const stats = {
       ...buildUserStats(tracks, nextByTrack, allDates, now),
-      achievedMilestones: []
+      achievedMilestones: tracks.flatMap(track => (track.milestones ?? []).filter(milestone => evaluateMilestone(milestone.requiredTopicIds ?? [], nextByTrack[track.id] ?? {}) === 'ACHIEVED').map(milestone => milestone.id))
     };
     const batch = writeBatch(db);
     batch.set(doc(db, 'users', user.uid, 'progress', trackId), { [topic.id]: nextEntry }, { merge: true });
@@ -215,7 +216,7 @@ export default function App() {
         <Route path="/" element={<Dashboard tracks={tracks} progress={mergedProgress} activity={activity}/>}/>
         <Route path="/curriculum" element={<Curriculum tracks={tracks} progressByTrack={progressByTrack} saveTopic={saveTopic}/>}/>
         <Route path="/timeline" element={<Timeline tracks={tracks} progressByTrack={progressByTrack} plans={plans} defaults={settings.defaultPlans ?? {}} activity={activity} savePlan={savePlan}/>}/>
-        <Route path="/cohort" element={<Cohort uid={user.uid} visibility={settings.visibility ?? 'FULL'}/>}/>
+        <Route path="/cohort" element={<Cohort uid={user.uid} visibility={settings.visibility ?? 'FULL'} tracks={tracks}/>}/>
         <Route path="/admin" element={profile.role === 'ADMIN' ? <Admin tracks={tracks} setTracks={setTracks} settings={settings} setSettings={setSettings}/> : <p>Admin access required.</p>}/>
       </Routes>
     </div>
@@ -419,7 +420,7 @@ function TimelineTrack({ track, progress, plan, inherited, activity, onSave }: {
   </section>;
 }
 
-function Cohort({ uid, visibility }: { uid: string; visibility: 'FULL' | 'ANONYMIZED' }) {
+function Cohort({ uid, visibility, tracks }: { uid: string; visibility: 'FULL' | 'ANONYMIZED'; tracks: CurriculumTrack[] }) {
   const [rows, setRows] = useState<Array<{ uid: string; name: string; stats: Record<string, unknown> }>>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
