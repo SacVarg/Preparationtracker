@@ -292,6 +292,14 @@ function Dashboard({ tracks, progress, activity }: { tracks: CurriculumTrack[]; 
     <section className="panel mt-4"><h2 className="font-bold text-lg mb-3">Recent activity</h2>
       {activity.length ? activity.slice(0, 8).map(item => <div key={item.id} className="flex justify-between gap-3 py-2 border-b last:border-0 text-sm"><span>{item.message}</span><span className="muted whitespace-nowrap">{activityDate(item)}</span></div>) : <p className="muted text-sm">Your learning activity will appear here as you update topics.</p>}
     </section>
+    <section className="panel mt-4"><h2 className="font-bold text-lg mb-3">Milestones</h2>
+      {tracks.flatMap(track => (track.milestones ?? []).map(milestone => ({ ...milestone, trackTitle: track.title, state: evaluateMilestone(milestone.requiredTopicIds ?? [], progress) }))).map(milestone =>
+        <div key={milestone.id} className="flex items-center justify-between gap-3 py-2 border-b last:border-0 text-sm">
+          <span><b>{milestone.title}</b><span className="muted block text-xs">{milestone.trackTitle}</span></span>
+          <span className={milestone.state === 'ACHIEVED' ? 'text-emerald-700' : milestone.state === 'IN_PROGRESS' ? 'text-amber-700' : 'muted'}>{milestone.state === 'ACHIEVED' ? 'Achieved' : milestone.state === 'IN_PROGRESS' ? 'In progress' : 'Locked'}</span>
+        </div>)}
+      {!tracks.some(track => (track.milestones ?? []).length) && <p className="muted text-sm">Milestones will appear here when defined for a track.</p>}
+    </section>
   </>;
 }
 
