@@ -1,0 +1,25 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function signedIn(){return request.auth != null;}
+  function admin(){return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));}
+  function active(){return signedIn() && exists(/databases/$(database)/documents/users/$(request.auth.uid)) && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.active == true;}
+  function self(uid){return signedIn() && request.auth.uid == uid;}
+  function verified(){return signedIn() && request.auth.token.email_verified == true && request.auth.token.email is string;}
+  function inviteExists(){return verified() && exists(/databases/$(database)/documents/invites/$(request.auth.token.email.lower()));}
+  function invited(){return inviteExists() && get(/databases/$(database)/documents/invites/$(request.auth.token.email.lower())).data.active == true;}
+  function visibility(){return get(/databases/$(database)/documents/settings/app).data.visibility;}
+  match /admins/{uid}{allow read: if admin() || self(uid);allow create,update,delete: if admin();}
+  match /invites/{email}{allow get: if signedIn() && request.auth.token.email_verified == true && request.auth.token.email.lower() == email || admin();allow list: if admin();allow create,update,delete: if admin();}
+  match /users/{uid}{allow get: if self(uid) || admin();allow list: if admin();allow create: if self(uid) && verified() && ((invited() && request.resource.data.email == request.auth.token.email && request.resource.data.role == get(/databases/$(database)/documents/invites/$(request.auth.token.email.lower())).data.role) || exists(/databases/$(database)/documents/admins/$(uid))) && request.resource.data.active == true && request.resource.data.keys().hasOnly(['name','email','role','active','targetRole','createdAt']);allow update: if (self(uid) && active() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','targetRole'])) || admin();allow delete: if admin();
+   match /progress/{trackId}{allow read,write: if active() && (self(uid) || admin());}
+   match /activity/{activityId}{allow read: if active() && (self(uid) || admin());allow create: if active() && self(uid) && request.resource.data.keys().hasOnly(['type','refId','message','createdAt']);allow update,delete: if admin();}
+  }
+  match /publicProfiles/{uid}{allow get: if active() && (self(uid) || admin() || visibility() == 'FULL');allow list: if active() && visibility() == 'FULL';allow create,update: if active() && self(uid) && request.resource.data.keys().hasOnly(['displayName','initials']);allow delete: if admin();}
+  match /settings/{doc}{allow read: if active();allow write: if admin();}
+  match /tracks/{trackId}{allow read: if active();allow write: if admin();}
+  match /plans/{uid}{allow read,write: if active() && (self(uid) || admin());}
+  match /userStats/{uid}{allow read: if active();allow create,update: if active() && self(uid) && request.resource.data.keys().hasOnly(['overallPercent','trackPercents','topicsCompleted','hoursTotal','streak','lastActiveDate','achievedMilestones']) && request.resource.data.overallPercent is number && request.resource.data.overallPercent >= 0 && request.resource.data.overallPercent <= 100 && request.resource.data.topicsCompleted is int && request.resource.data.topicsCompleted >= 0 && request.resource.data.hoursTotal is number && request.resource.data.hoursTotal >= 0 && request.resource.data.streak is int && request.resource.data.streak >= 0;allow delete: if admin();}
+  match /{document=**}{allow read,write: if false;}
+ }
+}
