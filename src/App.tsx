@@ -452,11 +452,11 @@ function Admin({ tracks, setTracks, settings, setSettings }: {
   const [newTrackTitle, setNewTrackTitle] = useState('');
   const [newTrackSlug, setNewTrackSlug] = useState('');
   const [visibility, setVisibility] = useState(settings.visibility ?? 'FULL');
-  const refreshUsers = async () => {
+  const refreshUsers = useCallback(async () => {
     const snapshot = await getDocs(collection(db, 'users'));
     setUsers(snapshot.docs.map(item => ({ uid: item.id, ...item.data() } as { uid: string; name: string; email: string; active: boolean })));
-  };
-  useEffect(() => { void refreshUsers().catch(error => setMessage(messageForError(error))); }, []);
+  }, []);
+  useEffect(() => { void refreshUsers().catch(error => setMessage(messageForError(error))); }, [refreshUsers]);
   const invite = async () => {
     try {
       await setDoc(doc(db, 'invites', email.toLowerCase().trim()), {
