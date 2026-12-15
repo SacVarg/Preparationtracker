@@ -1,4 +1,4 @@
-import {beforeAll,afterAll,beforeEach,describe,it,expect} from 'vitest';
+import {beforeAll,afterAll,beforeEach,describe,it} from 'vitest';
 import {initializeTestEnvironment,RulesTestEnvironment,assertFails,assertSucceeds} from '@firebase/rules-unit-testing';
 import {doc,getDoc,setDoc,updateDoc} from 'firebase/firestore';
 import {readFileSync} from 'node:fs';
