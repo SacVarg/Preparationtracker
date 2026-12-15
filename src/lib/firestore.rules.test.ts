@@ -89,7 +89,7 @@ describe('Firestore authorization', () => {
   it('rejects invalid aggregate percentages', async () => {
     await assertFails(setDoc(doc(learnerDb(), 'userStats', 'learner'), {
       overallPercent: 120, trackPercents: {}, topicsCompleted: 0, topicsInProgress: 0,
-      topicsPending: 0, hoursTotal: 0, streak: 0, lastActiveDate: null, achievedMilestones: [], active: true, active: true
+      topicsPending: 0, hoursTotal: 0, streak: 0, lastActiveDate: null, achievedMilestones: [], active: true
     }));
   });
   it('allows well-formed aggregate summaries for their owner', async () => {
