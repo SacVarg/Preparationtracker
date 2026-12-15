@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { NavLink, Route, Routes } from 'react-router-dom';
 import {
   onAuthStateChanged, signInWithPopup, signInWithEmailAndPassword, signOut,
@@ -16,7 +16,7 @@ import {
 import type { User } from 'firebase/auth';
 import {
   BookOpen, CalendarDays, ChartNoAxesCombined, Users, ShieldCheck, LogOut,
-  Search, Flame, Clock3, CheckCircle2, Circle, CircleDot, Filter, Moon, Sun
+  Search, Flame, Clock3, CheckCircle2, Circle, CircleDot, Moon, Sun
 } from 'lucide-react';
 
 type Profile = { name: string; email: string; role: 'ADMIN' | 'USER'; active: boolean; targetRole?: string };
