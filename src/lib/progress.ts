@@ -130,7 +130,7 @@ export function buildUserStats(
   today = new Date().toISOString().slice(0, 10)
 ) {
   const allTopics = tracks.flatMap(track => track.modules.flatMap(module => module.topics));
-  const allProgress = Object.assign({}, ...Object.values(progressByTrack));
+  const allProgress = Object.assign({}, ...Object.values(progressByTrack)) as Record<string, ProgressEntry>;
   const counts = topicStatusCounts(allTopics, allProgress);
   const trackPercents = Object.fromEntries(tracks.map(track => [
     track.id, trackPercent(track, progressByTrack[track.id] ?? {})
