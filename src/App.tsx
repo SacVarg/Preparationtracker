@@ -10,8 +10,8 @@ import {
 import { auth, db, googleProvider, configured } from './lib/firebase';
 import defaultCurriculum from '../seed/curriculum.json';
 import {
-  buildUserStats, calculateStreak, completionPercent, getUpNext, hoursLoggedThisWeek,
-  topicStatusCounts, type ProgressEntry, type Status, type Topic, type Track
+  buildUserStats, calculateStreak, completionPercent, evaluateMilestone, getUpNext, hoursLoggedThisWeek,
+  moduleTimelineStatus, projectFinishDate, topicStatusCounts, type ProgressEntry, type Status, type Topic, type Track
 } from './lib/progress';
 import type { User } from 'firebase/auth';
 import {
@@ -214,7 +214,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Dashboard tracks={tracks} progress={mergedProgress} activity={activity}/>}/>
         <Route path="/curriculum" element={<Curriculum tracks={tracks} progressByTrack={progressByTrack} saveTopic={saveTopic}/>}/>
-        <Route path="/timeline" element={<Timeline tracks={tracks} progressByTrack={progressByTrack} plans={plans} defaults={settings.defaultPlans ?? {}} savePlan={savePlan}/>}/>
+        <Route path="/timeline" element={<Timeline tracks={tracks} progressByTrack={progressByTrack} plans={plans} defaults={settings.defaultPlans ?? {}} activity={activity} savePlan={savePlan}/>}/>
         <Route path="/cohort" element={<Cohort uid={user.uid} visibility={settings.visibility ?? 'FULL'}/>}/>
         <Route path="/admin" element={profile.role === 'ADMIN' ? <Admin tracks={tracks} setTracks={setTracks} settings={settings} setSettings={setSettings}/> : <p>Admin access required.</p>}/>
       </Routes>
@@ -375,32 +375,42 @@ function TopicRow({ topic, entry, onSave }: {
   </div>;
 }
 
-function Timeline({ tracks, progressByTrack, plans, defaults, savePlan }: {
+function Timeline({ tracks, progressByTrack, plans, defaults, activity, savePlan }: {
   tracks: CurriculumTrack[]; progressByTrack: Record<string, Record<string, ProgressEntry>>;
   plans: Record<string, { plannedStartDate?: string; plannedEndDate?: string }>;
   defaults: Record<string, { plannedStartDate?: string; plannedEndDate?: string }>;
+  activity: Activity[];
   savePlan: (trackId: string, start: string, end: string) => Promise<void>;
 }) {
   return <><h1 className="text-3xl font-bold mb-2">Learning timeline</h1><p className="muted mb-5">Set target dates for each track and follow module progress against your plan.</p>
-    {tracks.map(track => <TimelineTrack key={track.id} track={track} progress={progressByTrack[track.id] ?? {}} plan={plans[track.id] ?? defaults[track.id] ?? {}} inherited={!plans[track.id]} onSave={(start, end) => savePlan(track.id, start, end)}/>)}
+    {tracks.map(track => <TimelineTrack key={track.id} track={track} progress={progressByTrack[track.id] ?? {}} plan={plans[track.id] ?? defaults[track.id] ?? {}} inherited={!plans[track.id]} activity={activity} onSave={(start, end) => savePlan(track.id, start, end)}/>)}
   </>;
 }
-function TimelineTrack({ track, progress, plan, inherited, onSave }: {
+function TimelineTrack({ track, progress, plan, inherited, activity, onSave }: {
   track: CurriculumTrack; progress: Record<string, ProgressEntry>;
-  plan: { plannedStartDate?: string; plannedEndDate?: string }; inherited: boolean;
+  plan: { plannedStartDate?: string; plannedEndDate?: string }; inherited: boolean; activity: Activity[];
   onSave: (start: string, end: string) => Promise<void>;
 }) {
   const [start, setStart] = useState(plan.plannedStartDate ?? '');
   const [end, setEnd] = useState(plan.plannedEndDate ?? '');
   useEffect(() => { setStart(plan.plannedStartDate ?? ''); setEnd(plan.plannedEndDate ?? ''); }, [plan.plannedStartDate, plan.plannedEndDate]);
+  const topics = track.modules.flatMap(module => module.topics);
+  const totalHours = topics.reduce((sum, topic) => sum + topic.estimatedHours, 0);
+  const completedHours = topics.filter(topic => progress[topic.id]?.status === 'COMPLETED').reduce((sum, topic) => sum + topic.estimatedHours, 0);
+  const cutoff = new Date(); cutoff.setUTCDate(cutoff.getUTCDate() - 13);
+  const paceHours = activity.filter(item => activityDate(item) >= cutoff.toISOString().slice(0, 10)).map(item => item.hours ?? 0);
+  const projection = projectFinishDate(totalHours, completedHours, paceHours, 14);
+  const todayPosition = start && end && end > start ? Math.max(0, Math.min(100, (new Date(today()).getTime() - new Date(start).getTime()) / (new Date(end).getTime() - new Date(start).getTime()) * 100)) : null;
   return <section className="panel mb-4"><div className="flex flex-wrap justify-between gap-2"><h2 className="font-bold">{track.title}</h2><span className="muted text-xs">{inherited ? 'Using cohort default dates' : 'Your custom plan'}</span></div>
     <div className="grid sm:grid-cols-3 gap-3 mt-4"><label className="text-xs">Planned start<input className="block border rounded-lg p-2 mt-1 bg-transparent" type="date" value={start} onChange={event => setStart(event.target.value)}/></label>
       <label className="text-xs">Planned end<input className="block border rounded-lg p-2 mt-1 bg-transparent" type="date" value={end} onChange={event => setEnd(event.target.value)}/></label>
       <button className="self-end bg-blue-600 text-white rounded-lg p-2 text-sm" onClick={() => void onSave(start, end)}>Save plan</button></div>
+    {projection && <p className="muted text-xs mt-3">Estimated finish at your recent pace: <b>{projection}</b></p>}
+    {start && end && <div className="mt-4"><div className="relative h-3 rounded bg-slate-200"><div className="absolute inset-y-0 left-0 rounded bg-blue-200" style={{ width: '100%' }}/>{todayPosition !== null && <div title="Today" aria-label="Today marker" className="absolute -top-2 h-7 border-l-2 border-slate-900" style={{ left: String(todayPosition) + '%' }}/>}</div><div className="flex justify-between text-xs muted mt-1"><span>{start}</span><span>Today</span><span>{end}</span></div></div>}
     <div className="mt-5 space-y-3">{track.modules.map(module => {
       const ids = module.topics.map(topic => topic.id);
       const completed = ids.filter(id => progress[id]?.status === 'COMPLETED').length;
-      const state = ids.length && completed === ids.length ? 'COMPLETED' : end && today() > end ? 'OVERDUE' : start && today() >= start ? 'ON_TRACK' : 'NOT_STARTED';
+      const state = start && end ? moduleTimelineStatus(ids, progress, start, end, today()) : ids.length && completed === ids.length ? 'COMPLETED' : 'NOT_STARTED';
       const label = state === 'COMPLETED' ? 'Completed' : state === 'OVERDUE' ? 'Overdue' : state === 'ON_TRACK' ? 'On track' : 'Not started';
       return <div key={module.id} className="border-t pt-3"><div className="flex justify-between gap-3 text-sm"><b>{module.title}</b><span className="muted">{label} · {completed}/{ids.length}</span></div>
         <div className="h-2 bg-slate-200 rounded mt-2"><div className={`h-2 rounded ${state === 'COMPLETED' ? 'bg-emerald-600' : state === 'OVERDUE' ? 'bg-rose-500' : 'bg-blue-600'}`} style={{ width: `${ids.length ? completed / ids.length * 100 : 0}%` }}/></div>
