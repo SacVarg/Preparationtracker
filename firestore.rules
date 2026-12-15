@@ -86,7 +86,9 @@ service cloud.firestore {
         && request.resource.data.refId.size() <= 150
         && request.resource.data.message is string
         && request.resource.data.message.size() <= 240
-        && request.resource.data.createdAt is timestamp\n        && (!request.resource.data.keys().hasAny(['hours'])\n          || (request.resource.data.hours is number && request.resource.data.hours >= 0 && request.resource.data.hours <= 100000));
+        && request.resource.data.createdAt is timestamp
+        && (!request.resource.data.keys().hasAny(['hours'])
+          || (request.resource.data.hours is number && request.resource.data.hours >= 0 && request.resource.data.hours <= 100000));
     }
 
     match /admins/{uid} {
