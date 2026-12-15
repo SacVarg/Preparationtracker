@@ -1,0 +1,1 @@
+export default {content:['./index.html','./src/**/*.{ts,tsx}'],darkMode:'class',theme:{extend:{colors:{brand:'#2563eb',ink:'#14213d'}}},plugins:[]};
