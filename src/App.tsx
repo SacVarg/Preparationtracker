@@ -21,9 +21,9 @@ import {
 } from 'lucide-react';
 
 type Profile = { name: string; email: string; role: 'ADMIN' | 'USER'; active: boolean; targetRole?: string };
-type CurriculumTopic = Topic & { resourceLinks?: Array<string | { title?: string; url: string }>; problemsSolved?: number };
+type CurriculumTopic = Topic & { resourceLinks?: Array<string | { title?: string; url: string }>; problemsSolved?: number; isCustom?: boolean };
 type CurriculumModule = { id: string; title: string; estimatedHours: number; orderIndex?: number; topics: CurriculumTopic[] };
-type CurriculumTrack = Track & { slug: string; description?: string; icon?: string; isCore: boolean; isArchived: boolean; milestones?: Array<{ id: string; title: string; requiredTopicIds?: string[] }> };
+type CurriculumTrack = Omit<Track, 'modules'> & { modules: CurriculumModule[]; slug: string; description?: string; icon?: string; isCore: boolean; isArchived: boolean; milestones?: Array<{ id: string; title: string; requiredTopicIds?: string[] }> };
 type Activity = { id: string; type: string; refId: string; message: string; createdAt?: { toDate?: () => Date } | string; hours?: number };
 type Settings = { visibility?: 'FULL' | 'ANONYMIZED'; defaultPlans?: Record<string, { plannedStartDate?: string; plannedEndDate?: string }> };
 
