@@ -828,7 +828,177 @@
         ]
       }
     ],
-    "milestones": []
+    "milestones": [
+      {
+        "id": "java-core-ready",
+        "title": "Core Java Ready",
+        "requiredTopicIds": [
+          "java-m1-t1",
+          "java-m1-t2",
+          "java-m1-t3",
+          "java-m1-t4",
+          "java-m1-t5",
+          "java-m1-t6",
+          "java-m1-t7",
+          "java-m1-t8",
+          "java-m2-t1",
+          "java-m2-t2",
+          "java-m2-t3",
+          "java-m2-t4",
+          "java-m2-t5",
+          "java-m2-t6",
+          "java-m2-t7",
+          "java-m2-t8",
+          "java-m2-t9",
+          "java-m2-t10",
+          "java-m2-t11",
+          "java-m2-t12",
+          "java-m2-t13",
+          "java-m3-t1",
+          "java-m3-t2",
+          "java-m3-t3",
+          "java-m3-t4",
+          "java-m3-t5",
+          "java-m3-t6",
+          "java-m3-t7",
+          "java-m3-t8",
+          "java-m3-t9",
+          "java-m4-t1",
+          "java-m4-t2",
+          "java-m4-t3",
+          "java-m4-t4",
+          "java-m4-t5",
+          "java-m4-t6",
+          "java-m4-t7",
+          "java-m4-t8"
+        ]
+      },
+      {
+        "id": "java-collections-confident",
+        "title": "Collections and Streams Confident",
+        "requiredTopicIds": [
+          "java-m5-t1",
+          "java-m5-t2",
+          "java-m5-t3",
+          "java-m5-t4",
+          "java-m5-t5",
+          "java-m5-t6",
+          "java-m5-t7",
+          "java-m5-t8",
+          "java-m5-t9",
+          "java-m6-t1",
+          "java-m6-t2",
+          "java-m6-t3",
+          "java-m6-t4",
+          "java-m6-t5",
+          "java-m6-t6",
+          "java-m6-t7",
+          "java-m6-t8"
+        ]
+      },
+      {
+        "id": "java-concurrency-aware",
+        "title": "Concurrency Aware",
+        "requiredTopicIds": [
+          "java-m8-t1",
+          "java-m8-t2",
+          "java-m8-t3",
+          "java-m8-t4",
+          "java-m8-t5",
+          "java-m8-t6",
+          "java-m8-t7",
+          "java-m8-t8"
+        ]
+      },
+      {
+        "id": "java-interview-ready",
+        "title": "Java Interview Ready",
+        "requiredTopicIds": [
+          "java-m1-t1",
+          "java-m1-t2",
+          "java-m1-t3",
+          "java-m1-t4",
+          "java-m1-t5",
+          "java-m1-t6",
+          "java-m1-t7",
+          "java-m1-t8",
+          "java-m2-t1",
+          "java-m2-t2",
+          "java-m2-t3",
+          "java-m2-t4",
+          "java-m2-t5",
+          "java-m2-t6",
+          "java-m2-t7",
+          "java-m2-t8",
+          "java-m2-t9",
+          "java-m2-t10",
+          "java-m2-t11",
+          "java-m2-t12",
+          "java-m2-t13",
+          "java-m3-t1",
+          "java-m3-t2",
+          "java-m3-t3",
+          "java-m3-t4",
+          "java-m3-t5",
+          "java-m3-t6",
+          "java-m3-t7",
+          "java-m3-t8",
+          "java-m3-t9",
+          "java-m4-t1",
+          "java-m4-t2",
+          "java-m4-t3",
+          "java-m4-t4",
+          "java-m4-t5",
+          "java-m4-t6",
+          "java-m4-t7",
+          "java-m4-t8",
+          "java-m5-t1",
+          "java-m5-t2",
+          "java-m5-t3",
+          "java-m5-t4",
+          "java-m5-t5",
+          "java-m5-t6",
+          "java-m5-t7",
+          "java-m5-t8",
+          "java-m5-t9",
+          "java-m6-t1",
+          "java-m6-t2",
+          "java-m6-t3",
+          "java-m6-t4",
+          "java-m6-t5",
+          "java-m6-t6",
+          "java-m6-t7",
+          "java-m6-t8",
+          "java-m7-t1",
+          "java-m7-t2",
+          "java-m7-t3",
+          "java-m7-t4",
+          "java-m7-t5",
+          "java-m7-t6",
+          "java-m8-t1",
+          "java-m8-t2",
+          "java-m8-t3",
+          "java-m8-t4",
+          "java-m8-t5",
+          "java-m8-t6",
+          "java-m8-t7",
+          "java-m8-t8",
+          "java-m9-t1",
+          "java-m9-t2",
+          "java-m9-t3",
+          "java-m9-t4",
+          "java-m9-t5",
+          "java-m9-t6",
+          "java-m9-t7",
+          "java-m10-t1",
+          "java-m10-t2",
+          "java-m10-t3",
+          "java-m10-t4",
+          "java-m10-t5",
+          "java-m10-t6"
+        ]
+      }
+    ]
   },
   {
     "id": "spring-boot",
@@ -1596,7 +1766,138 @@
         ]
       }
     ],
-    "milestones": []
+    "milestones": [
+      {
+        "id": "spring-rest-crud",
+        "title": "Build a REST CRUD API",
+        "requiredTopicIds": [
+          "spring-boot-m3-t1",
+          "spring-boot-m3-t2",
+          "spring-boot-m3-t3",
+          "spring-boot-m3-t4",
+          "spring-boot-m3-t5",
+          "spring-boot-m3-t6",
+          "spring-boot-m3-t7",
+          "spring-boot-m3-t8",
+          "spring-boot-m3-t9",
+          "spring-boot-m3-t10"
+        ]
+      },
+      {
+        "id": "spring-jwt",
+        "title": "Secure an API with JWT",
+        "requiredTopicIds": [
+          "spring-boot-m5-t2",
+          "spring-boot-m5-t3",
+          "spring-boot-m5-t4"
+        ]
+      },
+      {
+        "id": "spring-tested-service",
+        "title": "Tested Service",
+        "requiredTopicIds": [
+          "spring-boot-m6-t1",
+          "spring-boot-m6-t2",
+          "spring-boot-m6-t3",
+          "spring-boot-m6-t4",
+          "spring-boot-m6-t5",
+          "spring-boot-m6-t6"
+        ]
+      },
+      {
+        "id": "spring-event-driven",
+        "title": "Event-Driven Service",
+        "requiredTopicIds": [
+          "spring-boot-m8-t1",
+          "spring-boot-m8-t2",
+          "spring-boot-m8-t3",
+          "spring-boot-m8-t4",
+          "spring-boot-m8-t5",
+          "spring-boot-m8-t6"
+        ]
+      },
+      {
+        "id": "spring-interview-ready",
+        "title": "Spring Boot Interview Ready",
+        "requiredTopicIds": [
+          "spring-boot-m1-t1",
+          "spring-boot-m1-t2",
+          "spring-boot-m1-t3",
+          "spring-boot-m1-t4",
+          "spring-boot-m1-t5",
+          "spring-boot-m1-t6",
+          "spring-boot-m1-t7",
+          "spring-boot-m1-t8",
+          "spring-boot-m2-t1",
+          "spring-boot-m2-t2",
+          "spring-boot-m2-t3",
+          "spring-boot-m2-t4",
+          "spring-boot-m2-t5",
+          "spring-boot-m2-t6",
+          "spring-boot-m3-t1",
+          "spring-boot-m3-t2",
+          "spring-boot-m3-t3",
+          "spring-boot-m3-t4",
+          "spring-boot-m3-t5",
+          "spring-boot-m3-t6",
+          "spring-boot-m3-t7",
+          "spring-boot-m3-t8",
+          "spring-boot-m3-t9",
+          "spring-boot-m3-t10",
+          "spring-boot-m4-t1",
+          "spring-boot-m4-t2",
+          "spring-boot-m4-t3",
+          "spring-boot-m4-t4",
+          "spring-boot-m4-t5",
+          "spring-boot-m4-t6",
+          "spring-boot-m4-t7",
+          "spring-boot-m4-t8",
+          "spring-boot-m4-t9",
+          "spring-boot-m4-t10",
+          "spring-boot-m5-t1",
+          "spring-boot-m5-t2",
+          "spring-boot-m5-t3",
+          "spring-boot-m5-t4",
+          "spring-boot-m5-t5",
+          "spring-boot-m5-t6",
+          "spring-boot-m5-t7",
+          "spring-boot-m5-t8",
+          "spring-boot-m6-t1",
+          "spring-boot-m6-t2",
+          "spring-boot-m6-t3",
+          "spring-boot-m6-t4",
+          "spring-boot-m6-t5",
+          "spring-boot-m6-t6",
+          "spring-boot-m7-t1",
+          "spring-boot-m7-t2",
+          "spring-boot-m7-t3",
+          "spring-boot-m7-t4",
+          "spring-boot-m7-t5",
+          "spring-boot-m7-t6",
+          "spring-boot-m8-t1",
+          "spring-boot-m8-t2",
+          "spring-boot-m8-t3",
+          "spring-boot-m8-t4",
+          "spring-boot-m8-t5",
+          "spring-boot-m8-t6",
+          "spring-boot-m9-t1",
+          "spring-boot-m9-t2",
+          "spring-boot-m9-t3",
+          "spring-boot-m9-t4",
+          "spring-boot-m9-t5",
+          "spring-boot-m9-t6",
+          "spring-boot-m9-t7",
+          "spring-boot-m9-t8",
+          "spring-boot-m10-t1",
+          "spring-boot-m10-t2",
+          "spring-boot-m10-t3",
+          "spring-boot-m10-t4",
+          "spring-boot-m10-t5",
+          "spring-boot-m10-t6",
+          "spring-boot-m10-t7"
+        ]
+      }
+    ]
   },
   {
     "id": "databases-sql",
@@ -1793,7 +2094,8 @@
             "estimatedHours": 1,
             "difficulty": "BASIC",
             "resourceLinks": [],
-            "isCustom": false
+            "isCustom": false,
+            "problemsSolved": 0
           },
           {
             "id": "data-structures-algorithms-m1-t2",
@@ -1802,7 +2104,8 @@
             "estimatedHours": 1,
             "difficulty": "BASIC",
             "resourceLinks": [],
-            "isCustom": false
+            "isCustom": false,
+            "problemsSolved": 0
           },
           {
             "id": "data-structures-algorithms-m1-t3",
@@ -1811,7 +2114,8 @@
             "estimatedHours": 1,
             "difficulty": "INTERMEDIATE",
             "resourceLinks": [],
-            "isCustom": false
+            "isCustom": false,
+            "problemsSolved": 0
           },
           {
             "id": "data-structures-algorithms-m1-t4",
@@ -1820,7 +2124,8 @@
             "estimatedHours": 1,
             "difficulty": "INTERMEDIATE",
             "resourceLinks": [],
-            "isCustom": false
+            "isCustom": false,
+            "problemsSolved": 0
           },
           {
             "id": "data-structures-algorithms-m1-t5",
@@ -1829,7 +2134,8 @@
             "estimatedHours": 1,
             "difficulty": "ADVANCED",
             "resourceLinks": [],
-            "isCustom": false
+            "isCustom": false,
+            "problemsSolved": 0
           }
         ]
       },
@@ -1846,7 +2152,8 @@
             "estimatedHours": 1,
             "difficulty": "BASIC",
             "resourceLinks": [],
-            "isCustom": false
+            "isCustom": false,
+            "problemsSolved": 0
           },
           {
             "id": "data-structures-algorithms-m2-t2",
@@ -1855,7 +2162,8 @@
             "estimatedHours": 1,
             "difficulty": "BASIC",
             "resourceLinks": [],
-            "isCustom": false
+            "isCustom": false,
+            "problemsSolved": 0
           },
           {
             "id": "data-structures-algorithms-m2-t3",
@@ -1864,7 +2172,8 @@
             "estimatedHours": 1,
             "difficulty": "INTERMEDIATE",
             "resourceLinks": [],
-            "isCustom": false
+            "isCustom": false,
+            "problemsSolved": 0
           },
           {
             "id": "data-structures-algorithms-m2-t4",
@@ -1873,7 +2182,8 @@
             "estimatedHours": 1,
             "difficulty": "INTERMEDIATE",
             "resourceLinks": [],
-            "isCustom": false
+            "isCustom": false,
+            "problemsSolved": 0
           },
           {
             "id": "data-structures-algorithms-m2-t5",
@@ -1882,7 +2192,8 @@
             "estimatedHours": 1,
             "difficulty": "ADVANCED",
             "resourceLinks": [],
-            "isCustom": false
+            "isCustom": false,
+            "problemsSolved": 0
           }
         ]
       },
@@ -1899,7 +2210,8 @@
             "estimatedHours": 1,
             "difficulty": "BASIC",
             "resourceLinks": [],
-            "isCustom": false
+            "isCustom": false,
+            "problemsSolved": 0
           },
           {
             "id": "data-structures-algorithms-m3-t2",
@@ -1908,7 +2220,8 @@
             "estimatedHours": 1,
             "difficulty": "BASIC",
             "resourceLinks": [],
-            "isCustom": false
+            "isCustom": false,
+            "problemsSolved": 0
           },
           {
             "id": "data-structures-algorithms-m3-t3",
@@ -1917,7 +2230,8 @@
             "estimatedHours": 1,
             "difficulty": "INTERMEDIATE",
             "resourceLinks": [],
-            "isCustom": false
+            "isCustom": false,
+            "problemsSolved": 0
           },
           {
             "id": "data-structures-algorithms-m3-t4",
@@ -1926,7 +2240,8 @@
             "estimatedHours": 1,
             "difficulty": "INTERMEDIATE",
             "resourceLinks": [],
-            "isCustom": false
+            "isCustom": false,
+            "problemsSolved": 0
           },
           {
             "id": "data-structures-algorithms-m3-t5",
@@ -1935,7 +2250,8 @@
             "estimatedHours": 1,
             "difficulty": "ADVANCED",
             "resourceLinks": [],
-            "isCustom": false
+            "isCustom": false,
+            "problemsSolved": 0
           }
         ]
       }
