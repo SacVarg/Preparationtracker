@@ -43,7 +43,7 @@ jobs:
               repo: context.repo.repo,
               workflow_id: 'deploy.yml',
               branch: 'main',
-              status: 'success',
+              status: 'completed',
               per_page: 100
             });
 
