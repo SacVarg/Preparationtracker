@@ -1,0 +1,14 @@
+export type Status = 'NOT_STARTED'|'IN_PROGRESS'|'COMPLETED';
+export type Topic = {id:string;title:string;estimatedHours:number;difficulty?:string};
+export type ProgressEntry = {status:Status;hoursSpent?:number;completedAt?:string|null};
+export type Track = {id:string;title:string;modules:{id:string;title:string;estimatedHours:number;topics:Topic[]}[]};
+export function completionPercent(topics:Topic[], progress:Record<string,ProgressEntry>):number {
+ const total=topics.reduce((n,t)=>n+Math.max(0,t.estimatedHours),0); if(!total)return 0;
+ return Math.round(100*topics.reduce((n,t)=>n+(progress[t.id]?.status==='COMPLETED'?Math.max(0,t.estimatedHours):0),0)/total);
+}
+export function trackPercent(track:Track,progress:Record<string,ProgressEntry>):number{return completionPercent(track.modules.flatMap(m=>m.topics),progress)}
+export function evaluateMilestone(requiredTopicIds:string[],progress:Record<string,ProgressEntry>):'LOCKED'|'IN_PROGRESS'|'ACHIEVED'{const done=requiredTopicIds.filter(id=>progress[id]?.status==='COMPLETED').length;return done===requiredTopicIds.length?'ACHIEVED':done?'IN_PROGRESS':'LOCKED'}
+export function calculateStreak(activityDates:string[],today=new Date().toISOString().slice(0,10)):number{const days=new Set(activityDates);let count=0;const cursor=new Date(today+'T00:00:00Z');if(!days.has(today))cursor.setUTCDate(cursor.getUTCDate()-1);while(days.has(cursor.toISOString().slice(0,10))){count++;cursor.setUTCDate(cursor.getUTCDate()-1)}return count}
+export function moduleTimelineStatus(topicIds:string[],progress:Record<string,ProgressEntry>,start:string,end:string,today:string):'NOT_STARTED'|'ON_TRACK'|'OVERDUE'|'COMPLETED'{if(topicIds.length&&topicIds.every(id=>progress[id]?.status==='COMPLETED'))return 'COMPLETED';if(today>end)return 'OVERDUE';if(today>=start)return 'ON_TRACK';return 'NOT_STARTED'}
+export function projectFinishDate(totalHours:number,completedHours:number,activityHours:number[],windowDays=14,from=new Date()):string|null{const pace=activityHours.reduce((a,b)=>a+b,0)/windowDays;if(pace<=0||completedHours>=totalHours)return null;const date=new Date(from);date.setUTCDate(date.getUTCDate()+Math.ceil((totalHours-completedHours)/pace));return date.toISOString().slice(0,10)}
+export function buildUserStats(tracks:Track[],progressByTrack:Record<string,Record<string,ProgressEntry>>,activityDates:string[],today=new Date().toISOString().slice(0,10)){const all=tracks.flatMap(t=>t.modules.flatMap(m=>m.topics));const progress=Object.assign({},...Object.values(progressByTrack));const completed=all.filter(t=>progress[t.id]?.status==='COMPLETED').length;return {overallPercent:completionPercent(all,progress),trackPercents:Object.fromEntries(tracks.map(t=>[t.id,trackPercent(t,progressByTrack[t.id]??{})])),topicsCompleted:completed,hoursTotal:Object.values(progress).reduce((n,p)=>n+(p.hoursSpent??0),0),streak:calculateStreak(activityDates,today),lastActiveDate:[...activityDates].sort().at(-1)??null}}
