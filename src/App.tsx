@@ -5,7 +5,7 @@ import {
   sendPasswordResetEmail, createUserWithEmailAndPassword, sendEmailVerification
 } from 'firebase/auth';
 import {
-  collection, doc, getDoc, getDocs, serverTimestamp, setDoc, writeBatch
+  collection, deleteDoc, doc, getDoc, getDocs, serverTimestamp, setDoc, writeBatch
 } from 'firebase/firestore';
 import { auth, db, googleProvider, configured } from './lib/firebase';
 import defaultCurriculum from '../seed/curriculum.json';
@@ -62,7 +62,6 @@ export default function App() {
     ]);
     const loadedTracks = trackSnapshot.docs
       .map(item => ({ id: item.id, ...item.data() } as CurriculumTrack))
-      .filter(track => !track.isArchived)
       .sort((a, b) => (a.orderIndex ?? 0) - (b.orderIndex ?? 0));
     const progressSnapshots = await Promise.all(loadedTracks.map(track =>
       getDoc(doc(db, 'users', uid, 'progress', track.id))
@@ -213,11 +212,11 @@ export default function App() {
         </NavLink>)}{profile.role === 'ADMIN' && <NavLink to="/admin" className="rounded-lg px-3 py-2 flex gap-2 items-center text-sm bg-white dark:bg-slate-800 border"><ShieldCheck size={16}/>Admin</NavLink>}</nav>
       {error && <div role="alert" className="mb-4 rounded-lg border border-amber-300 bg-amber-50 text-amber-900 p-3 text-sm dark:bg-amber-950 dark:text-amber-100">{error}</div>}
       <Routes>
-        <Route path="/" element={<Dashboard tracks={tracks} progress={mergedProgress} activity={activity}/>}/>
-        <Route path="/curriculum" element={<Curriculum tracks={tracks} progressByTrack={progressByTrack} saveTopic={saveTopic}/>}/>
-        <Route path="/timeline" element={<Timeline tracks={tracks} progressByTrack={progressByTrack} plans={plans} defaults={settings.defaultPlans ?? {}} activity={activity} savePlan={savePlan}/>}/>
-        <Route path="/cohort" element={<Cohort uid={user.uid} visibility={settings.visibility ?? 'FULL'} tracks={tracks}/>}/>
-        <Route path="/admin" element={profile.role === 'ADMIN' ? <Admin tracks={tracks} setTracks={setTracks} settings={settings} setSettings={setSettings}/> : <p>Admin access required.</p>}/>
+        <Route path="/" element={<Dashboard tracks={tracks.filter(track => !track.isArchived)} progress={mergedProgress} activity={activity}/>}/>
+        <Route path="/curriculum" element={<Curriculum tracks={tracks.filter(track => !track.isArchived)} progressByTrack={progressByTrack} saveTopic={saveTopic}/>}/>
+        <Route path="/timeline" element={<Timeline tracks={tracks.filter(track => !track.isArchived)} progressByTrack={progressByTrack} plans={plans} defaults={settings.defaultPlans ?? {}} activity={activity} savePlan={savePlan}/>}/>
+        <Route path="/cohort" element={<Cohort uid={user.uid} visibility={settings.visibility ?? 'FULL'} tracks={tracks.filter(track => !track.isArchived)}/>}/>
+        <Route path="/admin" element={profile.role === 'ADMIN' ? <Admin uid={user.uid} tracks={tracks} setTracks={setTracks} settings={settings} setSettings={setSettings}/> : <p>Admin access required.</p>}/>
       </Routes>
     </div>
   </main>;
@@ -464,29 +463,61 @@ function Cohort({ uid, visibility, tracks }: { uid: string; visibility: 'FULL' |
   </>;
 }
 
-function Admin({ tracks, setTracks, settings, setSettings }: {
-  tracks: CurriculumTrack[]; setTracks: (tracks: CurriculumTrack[]) => void;
+function Admin({ uid, tracks, setTracks, settings, setSettings }: {
+  uid: string; tracks: CurriculumTrack[]; setTracks: (tracks: CurriculumTrack[]) => void;
   settings: Settings; setSettings: (settings: Settings) => void;
 }) {
   const [email, setEmail] = useState('');
   const [name, setName] = useState('');
   const [message, setMessage] = useState('');
   const [users, setUsers] = useState<Array<{ uid: string; name: string; email: string; active: boolean }>>([]);
+  const [invites, setInvites] = useState<Array<{ email: string; name: string; role: string; active: boolean }>>([]);
+  const [adminIds, setAdminIds] = useState<string[]>([]);
   const [newTrackTitle, setNewTrackTitle] = useState('');
   const [newTrackSlug, setNewTrackSlug] = useState('');
+  const [selectedTrackId, setSelectedTrackId] = useState(tracks[0]?.id ?? '');
+  const [selectedModuleId, setSelectedModuleId] = useState('');
+  const [newModuleTitle, setNewModuleTitle] = useState('');
+  const [newTopicTitle, setNewTopicTitle] = useState('');
+  const [newTopicHours, setNewTopicHours] = useState('1');
+  const [newTopicDifficulty, setNewTopicDifficulty] = useState('BASIC');
+  const [newTopicLinks, setNewTopicLinks] = useState('');
+  const [milestoneTitle, setMilestoneTitle] = useState('');
   const [visibility, setVisibility] = useState(settings.visibility ?? 'FULL');
+  const [defaultPlans, setDefaultPlans] = useState(settings.defaultPlans ?? {});
+  const [selectedProgress, setSelectedProgress] = useState('');
   const refreshUsers = useCallback(async () => {
-    const snapshot = await getDocs(collection(db, 'users'));
-    setUsers(snapshot.docs.map(item => ({ uid: item.id, ...item.data() } as { uid: string; name: string; email: string; active: boolean })));
+    const [usersSnapshot, adminsSnapshot, invitesSnapshot] = await Promise.all([
+      getDocs(collection(db, 'users')), getDocs(collection(db, 'admins')), getDocs(collection(db, 'invites'))
+    ]);
+    setUsers(usersSnapshot.docs.map(item => ({ uid: item.id, ...item.data() } as { uid: string; name: string; email: string; active: boolean })));
+    setAdminIds(adminsSnapshot.docs.map(item => item.id));
+    setInvites(invitesSnapshot.docs.map(item => ({ email: item.id, ...item.data() } as { email: string; name: string; role: string; active: boolean })));
   }, []);
   useEffect(() => { void refreshUsers().catch(error => setMessage(messageForError(error))); }, [refreshUsers]);
+  useEffect(() => { if (!selectedTrackId && tracks.length) setSelectedTrackId(tracks[0].id); }, [selectedTrackId, tracks]);
+  const persistTrack = async (updated: CurriculumTrack) => {
+    await setDoc(doc(db, 'tracks', updated.id), updated);
+    setTracks(current => current.map(track => track.id === updated.id ? updated : track).sort((a, b) => (a.orderIndex ?? 0) - (b.orderIndex ?? 0)));
+  };
+  const updateTrack = async (track: CurriculumTrack, patch: Partial<CurriculumTrack>) => {
+    try { await persistTrack({ ...track, ...patch }); setMessage('Track saved.'); }
+    catch (error) { setMessage(messageForError(error)); }
+  };
   const invite = async () => {
+    if (!email.trim() || !name.trim()) { setMessage('Enter both a learner name and email.'); return; }
     try {
       await setDoc(doc(db, 'invites', email.toLowerCase().trim()), {
-        name: name.trim(), role: 'USER', active: true, createdAt: serverTimestamp()
+        name: name.trim(), role: 'USER', active: true, invitedBy: uid, createdAt: serverTimestamp()
       });
       setMessage('Invitation saved. The learner can now register with this email.');
-      setEmail(''); setName('');
+      setEmail(''); setName(''); await refreshUsers();
+    } catch (error) { setMessage(messageForError(error)); }
+  };
+  const toggleInvite = async (inviteItem: typeof invites[number]) => {
+    try {
+      await setDoc(doc(db, 'invites', inviteItem.email), { ...inviteItem, active: !inviteItem.active, createdAt: undefined }, { merge: true });
+      await refreshUsers(); setMessage(inviteItem.active ? 'Invitation deactivated.' : 'Invitation reactivated.');
     } catch (error) { setMessage(messageForError(error)); }
   };
   const seed = async () => {
@@ -499,72 +530,167 @@ function Admin({ tracks, setTracks, settings, setSettings }: {
         existingSlugs.add(track.slug);
       }
       const snapshot = await getDocs(collection(db, 'tracks'));
-      setTracks(snapshot.docs.map(item => ({ id: item.id, ...item.data() } as CurriculumTrack)).filter(track => !track.isArchived));
+      setTracks(snapshot.docs.map(item => ({ id: item.id, ...item.data() } as CurriculumTrack)));
       setMessage('Default curriculum imported. Existing tracks were not overwritten.');
     } catch (error) { setMessage(messageForError(error)); }
   };
-  const toggleUser = async (uid: string, active: boolean) => {
+  const toggleUser = async (person: typeof users[number]) => {
     try {
-      await setDoc(doc(db, 'users', uid), { active }, { merge: true });
+      await setDoc(doc(db, 'users', person.uid), { active: !person.active }, { merge: true });
       await refreshUsers();
-      setMessage(active ? 'Learner reactivated.' : 'Learner deactivated.');
+      setMessage(person.active ? 'Learner deactivated.' : 'Learner reactivated.');
+    } catch (error) { setMessage(messageForError(error)); }
+  };
+  const toggleAdmin = async (person: typeof users[number]) => {
+    if (person.uid === uid) { setMessage('You cannot remove your own administrator access here.'); return; }
+    try {
+      if (adminIds.includes(person.uid)) {
+        await deleteDoc(doc(db, 'admins', person.uid));
+        await setDoc(doc(db, 'users', person.uid), { role: 'USER' }, { merge: true });
+      } else {
+        await setDoc(doc(db, 'admins', person.uid), { createdAt: serverTimestamp() });
+        await setDoc(doc(db, 'users', person.uid), { role: 'ADMIN' }, { merge: true });
+      }
+      await refreshUsers();
+      setMessage(adminIds.includes(person.uid) ? 'Administrator access removed.' : 'Administrator access granted.');
     } catch (error) { setMessage(messageForError(error)); }
   };
   const createTrack = async () => {
     const slug = newTrackSlug.trim().toLowerCase().replace(/[^a-z0-9-]+/g, '-');
     if (!newTrackTitle.trim() || !slug) return;
+    if (tracks.some(track => track.slug === slug)) { setMessage('A track with that slug already exists.'); return; }
     try {
-      const id = slug;
       const track: CurriculumTrack = {
-        id, slug, title: newTrackTitle.trim(), description: 'Custom cohort learning track',
+        id: slug, slug, title: newTrackTitle.trim(), description: 'Custom cohort learning track',
         icon: 'book', orderIndex: tracks.length + 1, isCore: false, isArchived: false, modules: [], milestones: []
       };
-      await setDoc(doc(db, 'tracks', id), track);
-      setTracks([...tracks, track]);
-      setNewTrackTitle(''); setNewTrackSlug('');
-      setMessage('Custom track created. You can add modules and topics by editing its curriculum document.');
+      await setDoc(doc(db, 'tracks', track.id), track);
+      setTracks([...tracks, track]); setSelectedTrackId(track.id);
+      setNewTrackTitle(''); setNewTrackSlug(''); setMessage('Custom track created.');
     } catch (error) { setMessage(messageForError(error)); }
+  };
+  const addModule = async () => {
+    const track = tracks.find(item => item.id === selectedTrackId);
+    if (!track || !newModuleTitle.trim()) return;
+    const modules = [...track.modules, { id: track.id + '-module-' + Date.now(), title: newModuleTitle.trim(), orderIndex: track.modules.length + 1, estimatedHours: 1, topics: [] }];
+    await updateTrack(track, { modules }); setNewModuleTitle(''); setSelectedModuleId(modules[modules.length - 1].id);
+  };
+  const addTopic = async () => {
+    const track = tracks.find(item => item.id === selectedTrackId);
+    const moduleIndex = track?.modules.findIndex(item => item.id === selectedModuleId) ?? -1;
+    if (!track || moduleIndex < 0 || !newTopicTitle.trim()) return;
+    const modules = [...track.modules];
+    const module = modules[moduleIndex];
+    const topic: CurriculumTopic = {
+      id: module.id + '-topic-' + Date.now(), title: newTopicTitle.trim(),
+      orderIndex: module.topics.length + 1, estimatedHours: Math.max(0.5, Number(newTopicHours) || 1),
+      difficulty: newTopicDifficulty, resourceLinks: newTopicLinks.split(',').map(link => link.trim()).filter(Boolean).map(url => ({ url, title: url })),
+      isCustom: true, ...(track.id === 'data-structures-algorithms' ? { problemsSolved: 0 } : {})
+    };
+    modules[moduleIndex] = { ...module, topics: [...module.topics, topic], estimatedHours: module.estimatedHours + topic.estimatedHours };
+    await updateTrack(track, { modules }); setNewTopicTitle(''); setNewTopicLinks('');
+  };
+  const updateModule = async (track: CurriculumTrack, moduleId: string, patch: Partial<CurriculumModule>) => {
+    await updateTrack(track, { modules: track.modules.map(module => module.id === moduleId ? { ...module, ...patch } : module) });
+  };
+  const removeModule = async (track: CurriculumTrack, moduleId: string) => {
+    if (!confirm('Delete this module and all its topics? Existing progress records will remain private but will no longer appear in the curriculum.')) return;
+    await updateTrack(track, { modules: track.modules.filter(module => module.id !== moduleId) });
+  };
+  const updateTopic = async (track: CurriculumTrack, moduleId: string, topicId: string, patch: Partial<CurriculumTopic>) => {
+    await updateTrack(track, { modules: track.modules.map(module => module.id !== moduleId ? module : {
+      ...module, topics: module.topics.map(topic => topic.id === topicId ? { ...topic, ...patch } : topic)
+    }) });
+  };
+  const removeTopic = async (track: CurriculumTrack, moduleId: string, topicId: string) => {
+    await updateTrack(track, { modules: track.modules.map(module => module.id !== moduleId ? module : {
+      ...module, topics: module.topics.filter(topic => topic.id !== topicId)
+    }) });
+  };
+  const moveModule = async (track: CurriculumTrack, index: number, direction: number) => {
+    const target = index + direction; if (target < 0 || target >= track.modules.length) return;
+    const modules = [...track.modules]; [modules[index], modules[target]] = [modules[target], modules[index]];
+    await updateTrack(track, { modules: modules.map((module, orderIndex) => ({ ...module, orderIndex: orderIndex + 1 })) });
+  };
+  const moveTopic = async (track: CurriculumTrack, moduleId: string, index: number, direction: number) => {
+    const modules = track.modules.map(module => {
+      if (module.id !== moduleId) return module;
+      const target = index + direction; if (target < 0 || target >= module.topics.length) return module;
+      const topics = [...module.topics]; [topics[index], topics[target]] = [topics[target], topics[index]];
+      return { ...module, topics: topics.map((topic, orderIndex) => ({ ...topic, orderIndex: orderIndex + 1 })) };
+    });
+    await updateTrack(track, { modules });
+  };
+  const addMilestone = async () => {
+    const track = tracks.find(item => item.id === selectedTrackId);
+    if (!track || !milestoneTitle.trim()) return;
+    const requiredTopicIds = track.modules.flatMap(module => module.topics.map(topic => topic.id));
+    const milestone = { id: track.id + '-milestone-' + Date.now(), title: milestoneTitle.trim(), requiredTopicIds };
+    await updateTrack(track, { milestones: [...(track.milestones ?? []), milestone] });
+    setMilestoneTitle('');
   };
   const exportProgress = async () => {
     try {
       const rows: string[][] = [['learner_name', 'learner_email', 'track_id', 'topic_id', 'status', 'hours_spent']];
       for (const learner of users) {
         const snapshot = await getDocs(collection(db, 'users', learner.uid, 'progress'));
-        for (const progressDoc of snapshot.docs) {
-          for (const [topicId, value] of Object.entries(progressDoc.data())) {
-            const entry = value as ProgressEntry;
-            rows.push([learner.name, learner.email, progressDoc.id, topicId, entry.status ?? 'NOT_STARTED', String(entry.hoursSpent ?? 0)]);
-          }
+        for (const progressDoc of snapshot.docs) for (const [topicId, value] of Object.entries(progressDoc.data())) {
+          const entry = value as ProgressEntry;
+          rows.push([learner.name, learner.email, progressDoc.id, topicId, entry.status ?? 'NOT_STARTED', String(entry.hoursSpent ?? 0)]);
         }
       }
       const csv = rows.map(row => row.map(value => '"' + String(value).replace(/"/g, '""') + '"').join(',')).join('\r\n');
       const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
-      const link = document.createElement('a');
-      link.href = url; link.download = 'backend-preparation-progress.csv'; link.click();
-      URL.revokeObjectURL(url);
+      const link = document.createElement('a'); link.href = url; link.download = 'backend-preparation-progress.csv'; link.click(); URL.revokeObjectURL(url);
       setMessage('Progress CSV exported.');
     } catch (error) { setMessage(messageForError(error)); }
   };
-  const saveVisibility = async () => {
+  const viewProgress = async (person: typeof users[number]) => {
     try {
-      const next = { ...settings, visibility, defaultPlans: settings.defaultPlans ?? {} };
-      await setDoc(doc(db, 'settings', 'app'), next);
-      setSettings(next);
-      setMessage('Cohort visibility setting saved.');
+      const snapshot = await getDocs(collection(db, 'users', person.uid, 'progress'));
+      const summary = snapshot.docs.map(item => item.id + ': ' + Object.values(item.data()).filter(value => (value as ProgressEntry).status === 'COMPLETED').length + ' completed topics').join(' · ');
+      setSelectedProgress(person.name + ': ' + (summary || 'No progress recorded yet.'));
     } catch (error) { setMessage(messageForError(error)); }
   };
+  const saveSettings = async () => {
+    try {
+      const next = { visibility, defaultPlans };
+      await setDoc(doc(db, 'settings', 'app'), next);
+      setSettings(next); setMessage('Cohort settings saved.');
+    } catch (error) { setMessage(messageForError(error)); }
+  };
+  const selectedTrack = tracks.find(track => track.id === selectedTrackId);
   return <><h1 className="text-3xl font-bold mb-5">Admin workspace</h1>
-    <section className="panel mb-4"><h2 className="font-bold">Invite a learner</h2><div className="grid sm:grid-cols-[1fr_1fr_auto] gap-2 mt-3">
+    <section className="panel mb-4"><h2 className="font-bold">Invite management</h2><div className="grid sm:grid-cols-[1fr_1fr_auto] gap-2 mt-3">
       <input className="border rounded p-2 bg-transparent" aria-label="Learner name" placeholder="Name" value={name} onChange={event => setName(event.target.value)}/>
       <input className="border rounded p-2 bg-transparent" aria-label="Learner email" type="email" placeholder="Email" value={email} onChange={event => setEmail(event.target.value)}/>
       <button className="bg-blue-600 text-white rounded p-2" onClick={() => void invite()}>Add invite</button>
-    </div></section>
-    <section className="panel mb-4"><div className="flex justify-between gap-3"><h2 className="font-bold">Learners</h2><button className="text-sm text-blue-600 underline" onClick={() => void exportProgress()}>Export all progress CSV</button></div><div className="mt-3">{users.map(item => <div key={item.uid} className="flex justify-between gap-3 border-t py-2 text-sm"><span>{item.name} · {item.email} <span className="muted">({item.active ? 'Active' : 'Inactive'})</span></span><button className="text-blue-600 underline" onClick={() => void toggleUser(item.uid, !item.active)}>{item.active ? 'Deactivate' : 'Reactivate'}</button></div>)}</div></section>
-    <section className="panel mb-4"><h2 className="font-bold">Curriculum manager</h2><p className="muted text-sm">{tracks.length} tracks available.</p><button className="bg-blue-600 text-white rounded p-2 mt-3" onClick={() => void seed()}>Import default curriculum</button>
-      <div className="grid sm:grid-cols-[1fr_1fr_auto] gap-2 mt-4"><input className="border rounded p-2 bg-transparent" aria-label="New track title" placeholder="Custom track title" value={newTrackTitle} onChange={event => setNewTrackTitle(event.target.value)}/><input className="border rounded p-2 bg-transparent" aria-label="New track slug" placeholder="track-slug" value={newTrackSlug} onChange={event => setNewTrackSlug(event.target.value)}/><button className="border rounded p-2" onClick={() => void createTrack()}>Add track</button></div>
-      <p className="muted text-xs mt-2">Track creation is available here. Module/topic editing and reorder/archive controls are still being completed.</p>
+    </div>
+    <div className="mt-3">{invites.map(item => <div key={item.email} className="flex justify-between gap-3 border-t py-2 text-sm"><span>{item.name} · {item.email} <span className="muted">({item.active ? 'Active' : 'Inactive'})</span></span><button className="text-blue-600 underline" onClick={() => void toggleInvite(item)}>{item.active ? 'Deactivate' : 'Reactivate'}</button></div>)}</div></section>
+    <section className="panel mb-4"><div className="flex justify-between gap-3"><h2 className="font-bold">Learners and administrators</h2><button className="text-sm text-blue-600 underline" onClick={() => void exportProgress()}>Export all progress CSV</button></div>
+      <div className="mt-3">{users.map(person => <div key={person.uid} className="flex flex-wrap justify-between gap-3 border-t py-2 text-sm"><span>{person.name} · {person.email} <span className="muted">({person.active ? 'Active' : 'Inactive'}{adminIds.includes(person.uid) ? ', Admin' : ''})</span></span><div className="flex gap-3"><button className="text-blue-600 underline" onClick={() => void viewProgress(person)}>View progress</button><button className="text-blue-600 underline" onClick={() => void toggleUser(person)}>{person.active ? 'Deactivate' : 'Reactivate'}</button><button className="text-blue-600 underline" onClick={() => void toggleAdmin(person)}>{adminIds.includes(person.uid) ? 'Remove admin' : 'Make admin'}</button></div></div>)}</div>
+      {selectedProgress && <p role="status" className="mt-3 text-sm bg-slate-50 dark:bg-slate-800 p-3 rounded">{selectedProgress}</p>}
     </section>
-    <section className="panel"><h2 className="font-bold">Cohort settings</h2><label className="block text-sm mt-3">Profile visibility<select className="block border rounded p-2 mt-1 bg-transparent" value={visibility} onChange={event => setVisibility(event.target.value as 'FULL' | 'ANONYMIZED')}><option value="FULL">Full names</option><option value="ANONYMIZED">Anonymized learners</option></select></label><button className="bg-blue-600 text-white rounded p-2 mt-3" onClick={() => void saveVisibility()}>Save settings</button></section>
+    <section className="panel mb-4"><h2 className="font-bold">Curriculum manager</h2><p className="muted text-sm">{tracks.length} tracks available. Import adds only missing slugs and never overwrites an existing track.</p>
+      <button className="bg-blue-600 text-white rounded p-2 mt-3" onClick={() => void seed()}>Import default curriculum</button>
+      <div className="grid sm:grid-cols-[1fr_1fr_auto] gap-2 mt-4"><input className="border rounded p-2 bg-transparent" aria-label="New track title" placeholder="Custom track title" value={newTrackTitle} onChange={event => setNewTrackTitle(event.target.value)}/><input className="border rounded p-2 bg-transparent" aria-label="New track slug" placeholder="track-slug" value={newTrackSlug} onChange={event => setNewTrackSlug(event.target.value)}/><button className="border rounded p-2" onClick={() => void createTrack()}>Add track</button></div>
+      <div className="mt-4"><label className="text-sm">Select track<select className="block w-full border rounded p-2 mt-1 bg-transparent" value={selectedTrackId} onChange={event => { setSelectedTrackId(event.target.value); setSelectedModuleId(''); }}><option value="">Choose a track</option>{tracks.map(track => <option key={track.id} value={track.id}>{track.title}{track.isArchived ? ' (Archived)' : ''}</option>)}</select></label></div>
+      {selectedTrack && <div className="mt-4 border-t pt-4">
+        <div className="flex flex-wrap gap-2"><input className="border rounded p-2 bg-transparent flex-1" aria-label="Edit track title" value={selectedTrack.title} onChange={event => setTracks(tracks.map(track => track.id === selectedTrack.id ? { ...track, title: event.target.value } : track))} onBlur={event => void updateTrack(selectedTrack, { title: event.target.value })}/><button className="border rounded p-2 text-sm" onClick={() => void updateTrack(selectedTrack, { isArchived: !selectedTrack.isArchived })}>{selectedTrack.isArchived ? 'Unarchive' : 'Archive'}</button><button className="border rounded p-2 text-sm text-red-600" onClick={() => { if (confirm('Permanently delete this track?')) void deleteDoc(doc(db, 'tracks', selectedTrack.id)).then(() => setTracks(tracks.filter(track => track.id !== selectedTrack.id))); }}>Delete track</button></div>
+        <div className="grid sm:grid-cols-[1fr_auto] gap-2 mt-4"><input className="border rounded p-2 bg-transparent" placeholder="New module title" aria-label="New module title" value={newModuleTitle} onChange={event => setNewModuleTitle(event.target.value)}/><button className="bg-blue-600 text-white rounded p-2" onClick={() => void addModule()}>Add module</button></div>
+        {selectedTrack.modules.map((module, moduleIndex) => <div key={module.id} className="mt-4 border rounded-lg p-3">
+          <div className="flex flex-wrap gap-2 items-center"><input className="border rounded p-2 bg-transparent flex-1" aria-label="Module title" defaultValue={module.title} onBlur={event => { if (event.target.value !== module.title) void updateModule(selectedTrack, module.id, { title: event.target.value }); }}/><button className="text-xs border rounded px-2 py-1" onClick={() => void moveModule(selectedTrack, moduleIndex, -1)}>↑</button><button className="text-xs border rounded px-2 py-1" onClick={() => void moveModule(selectedTrack, moduleIndex, 1)}>↓</button><button className="text-xs text-red-600" onClick={() => void removeModule(selectedTrack, module.id)}>Delete module</button></div>
+          <div className="mt-3 space-y-2">{module.topics.map((topic, topicIndex) => <div key={topic.id} className="grid sm:grid-cols-[1fr_130px_90px_auto_auto] gap-2 items-center"><input className="border rounded p-2 bg-transparent text-sm" aria-label="Topic title" defaultValue={topic.title} onBlur={event => { if (event.target.value !== topic.title) void updateTopic(selectedTrack, module.id, topic.id, { title: event.target.value }); }}/><select className="border rounded p-2 bg-transparent text-xs" aria-label="Topic difficulty" value={topic.difficulty ?? 'BASIC'} onChange={event => void updateTopic(selectedTrack, module.id, topic.id, { difficulty: event.target.value })}><option>BASIC</option><option>INTERMEDIATE</option><option>ADVANCED</option></select><input className="border rounded p-2 bg-transparent text-xs" aria-label="Estimated hours" type="number" min="0" step="0.5" value={topic.estimatedHours} onChange={event => void updateTopic(selectedTrack, module.id, topic.id, { estimatedHours: Number(event.target.value) || 0 })}/><button className="text-xs border rounded px-2 py-1" onClick={() => void moveTopic(selectedTrack, module.id, topicIndex, -1)}>↑</button><button className="text-xs text-red-600" onClick={() => void removeTopic(selectedTrack, module.id, topic.id)}>Delete</button></div>)}</div>
+          <button className="text-xs text-blue-600 underline mt-3" onClick={() => { setSelectedTrackId(selectedTrack.id); setSelectedModuleId(module.id); }}>Use this module for new topics</button>
+        </div>)}
+        <div className="mt-4 border-t pt-4"><h3 className="font-semibold text-sm">Add a topic</h3><div className="grid sm:grid-cols-2 gap-2 mt-2"><select className="border rounded p-2 bg-transparent" aria-label="Topic module" value={selectedModuleId} onChange={event => setSelectedModuleId(event.target.value)}><option value="">Choose module</option>{selectedTrack.modules.map(module => <option key={module.id} value={module.id}>{module.title}</option>)}</select><input className="border rounded p-2 bg-transparent" placeholder="Topic title" aria-label="New topic title" value={newTopicTitle} onChange={event => setNewTopicTitle(event.target.value)}/><input className="border rounded p-2 bg-transparent" type="number" min="0.5" step="0.5" aria-label="Topic estimated hours" value={newTopicHours} onChange={event => setNewTopicHours(event.target.value)}/><select className="border rounded p-2 bg-transparent" value={newTopicDifficulty} onChange={event => setNewTopicDifficulty(event.target.value)}><option>BASIC</option><option>INTERMEDIATE</option><option>ADVANCED</option></select><input className="border rounded p-2 bg-transparent sm:col-span-2" placeholder="Resource URLs, comma separated (optional)" aria-label="Resource URLs" value={newTopicLinks} onChange={event => setNewTopicLinks(event.target.value)}/></div><button className="bg-blue-600 text-white rounded p-2 mt-2" onClick={() => void addTopic()}>Add topic</button></div>
+        <div className="mt-4 border-t pt-4"><h3 className="font-semibold text-sm">Milestones</h3><div className="flex gap-2 mt-2"><input className="border rounded p-2 bg-transparent flex-1" placeholder="Milestone title (requires all track topics)" aria-label="Milestone title" value={milestoneTitle} onChange={event => setMilestoneTitle(event.target.value)}/><button className="border rounded p-2" onClick={() => void addMilestone()}>Add milestone</button></div>{(selectedTrack.milestones ?? []).map(milestone => <div key={milestone.id} className="flex justify-between py-2 text-sm border-t mt-2"><span>{milestone.title}</span><button className="text-red-600 underline" onClick={() => void updateTrack(selectedTrack, { milestones: (selectedTrack.milestones ?? []).filter(item => item.id !== milestone.id) })}>Delete</button></div>)}</div>
+      </div>}
+    </section>
+    <section className="panel"><h2 className="font-bold">Cohort settings</h2><label className="block text-sm mt-3">Profile visibility<select className="block border rounded p-2 mt-1 bg-transparent" value={visibility} onChange={event => setVisibility(event.target.value as 'FULL' | 'ANONYMIZED')}><option value="FULL">Full names</option><option value="ANONYMIZED">Anonymized learners</option></select></label>
+      <div className="mt-4"><h3 className="font-semibold text-sm">Default cohort plan dates</h3>{tracks.filter(track => !track.isArchived).map(track => <div key={track.id} className="grid sm:grid-cols-[1fr_1fr_1fr] gap-2 mt-2 items-center"><span className="text-sm">{track.title}</span><input className="border rounded p-2 bg-transparent text-xs" type="date" aria-label={track.title + ' default start date'} value={defaultPlans[track.id]?.plannedStartDate ?? ''} onChange={event => setDefaultPlans(value => ({ ...value, [track.id]: { ...value[track.id], plannedStartDate: event.target.value } }))}/><input className="border rounded p-2 bg-transparent text-xs" type="date" aria-label={track.title + ' default end date'} value={defaultPlans[track.id]?.plannedEndDate ?? ''} onChange={event => setDefaultPlans(value => ({ ...value, [track.id]: { ...value[track.id], plannedEndDate: event.target.value } }))}/></div>)}</div>
+      <button className="bg-blue-600 text-white rounded p-2 mt-3" onClick={() => void saveSettings()}>Save settings</button>
+    </section>
     {message && <p role="status" className="mt-3 text-sm">{message}</p>}
   </>;
 }
